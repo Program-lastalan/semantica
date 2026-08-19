@@ -96,7 +96,7 @@ function PathDistanceIntelPanel({ result }: { result: PathResponse }) {
       {hasMetrics && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {result.confidence_decay != null && (
           <div style={metricCardStyle}>
-            <div style={metricLabelStyle}>Confidence Decay</div>
+            <div style={metricLabelStyle}>置信度衰减 (Decay)</div>
             <div
               style={{
                 ...metricValueStyle,
@@ -119,7 +119,7 @@ function PathDistanceIntelPanel({ result }: { result: PathResponse }) {
         )}
         {result.semantic_similarity != null && (
           <div style={metricCardStyle}>
-            <div style={metricLabelStyle}>Semantic Sim.</div>
+            <div style={metricLabelStyle}>语义相似度 (Sim.)</div>
             <div style={{ ...metricValueStyle, color: "#79c0ff" }}>
               {(result.semantic_similarity * 100).toFixed(1)}%
             </div>
@@ -130,7 +130,7 @@ function PathDistanceIntelPanel({ result }: { result: PathResponse }) {
         )}
         {result.path_coherence_score != null && (
           <div style={metricCardStyle}>
-            <div style={metricLabelStyle}>Path Coherence</div>
+            <div style={metricLabelStyle}>路径连贯性 (Coherence)</div>
             <div style={{ ...metricValueStyle, color: "#a5d6a7" }}>
               {(result.path_coherence_score * 100).toFixed(1)}%
             </div>
@@ -138,7 +138,7 @@ function PathDistanceIntelPanel({ result }: { result: PathResponse }) {
         )}
         {result.bottleneck_node && (
           <div style={metricCardStyle}>
-            <div style={metricLabelStyle}>Bottleneck</div>
+            <div style={metricLabelStyle}>瓶颈实体 (Bottleneck)</div>
             <div
               style={{
                 ...metricValueStyle,
@@ -223,7 +223,7 @@ function PathFlowViz({
   onFocusNode?: (nodeId: string) => void;
 }) {
   if (path.length === 0) {
-    return <div style={emptyTextStyle}>No path found between the selected nodes.</div>;
+    return <div style={emptyTextStyle}>未找到所选节点之间的连通路径。</div>;
   }
 
   return (
@@ -242,7 +242,7 @@ function PathFlowViz({
               {/* Node chip */}
               <button
                 onClick={() => onFocusNode?.(nodeId)}
-                title={nodeId === bottleneckNodeId ? `Bottleneck: ${nodeId}` : `Focus: ${nodeId}`}
+                title={nodeId === bottleneckNodeId ? `瓶颈节点: ${nodeId}` : `聚焦节点: ${nodeId}`}
                 style={{
                   ...pathNodeChipStyle,
                   cursor: onFocusNode ? "pointer" : "default",
@@ -275,10 +275,10 @@ function PathFlowViz({
 
       {/* Weight badge */}
       <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ color: "#6a7f97", fontSize: 11 }}>Total weight:</span>
+        <span style={{ color: "#6a7f97", fontSize: 11 }}>路径总权重:</span>
         <span style={{ color: "#79c0ff", fontSize: 12, fontWeight: 700 }}>{totalWeight.toFixed(3)}</span>
         <span style={{ color: "#6a7f97", fontSize: 11 }}>·</span>
-        <span style={{ color: "#6a7f97", fontSize: 11 }}>{path.length} hops</span>
+        <span style={{ color: "#6a7f97", fontSize: 11 }}>{path.length} 跳 (Hops)</span>
       </div>
     </div>
   );
@@ -311,7 +311,7 @@ export function GraphInspectorPanel({
           <div style={{ width: 14, height: 14, borderRadius: "50%", background: GRAPH_THEME.ui.timeline.playheadSoft }} />
         </div>
         <p style={{ color: GRAPH_THEME.ui.text.muted, fontSize: 14, margin: 0, lineHeight: 1.6 }}>
-          Search for a node or click one in the canvas to inspect its properties.
+          在搜索栏检索节点或在画布中点击实体，以审查实体属性与关联。
         </p>
       </div>
     );
@@ -329,7 +329,7 @@ export function GraphInspectorPanel({
         <div style={{ borderBottom: `1px solid ${GRAPH_THEME.ui.surface.divider}`, paddingBottom: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
             <span style={{ background: GRAPH_THEME.ui.timeline.playhead, boxShadow: "0 0 10px rgba(98, 226, 205, 0.34)", width: 8, height: 8, borderRadius: "50%" }} />
-            <span style={{ color: GRAPH_THEME.ui.timeline.playhead, fontSize: 12, fontWeight: 700 }}>Selection</span>
+            <span style={{ color: GRAPH_THEME.ui.timeline.playhead, fontSize: 12, fontWeight: 700 }}>当前所选</span>
           </div>
           <h3 style={{ margin: 0, color: GRAPH_THEME.ui.text.strong, fontSize: 20, fontWeight: 700, wordBreak: "break-word" }}>
             {nodeId}
@@ -337,11 +337,11 @@ export function GraphInspectorPanel({
           <div style={{ color: GRAPH_THEME.ui.text.muted, fontSize: 12, marginTop: 6, fontFamily: "monospace", wordBreak: "break-all" }}>{nodeId}</div>
         </div>
         <div style={groupedSelectionNoticeStyle}>
-          <div style={{ color: GRAPH_THEME.ui.text.strong, fontWeight: 600, marginBottom: 6 }}>Selected item is not directly inspectable in the current graph.</div>
+          <div style={{ color: GRAPH_THEME.ui.text.strong, fontWeight: 600, marginBottom: 6 }}>所选项目在当前图谱层级下不可直接检查。</div>
           <div style={{ color: GRAPH_THEME.ui.text.body, fontSize: 13, lineHeight: 1.6 }}>
             {canActivateFocused
-              ? "Activate Focused mode to resolve this grouped selection to its canonical node."
-              : (focusedUnavailableReason ?? "Focused mode is unavailable for the current selection.")}
+              ? "可切换至聚焦邻域模式以解析此聚合实体对应的标准节点。"
+              : (focusedUnavailableReason ?? "当前选择暂不支持聚焦模式。")}
           </div>
         </div>
       </aside>
@@ -372,7 +372,7 @@ export function GraphInspectorPanel({
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
           <span style={{ background: accentColor, boxShadow: `0 0 10px ${accentColor}`, width: 8, height: 8, borderRadius: "50%" }} />
           <span style={{ color: accentColor, fontSize: 12, fontWeight: 700 }}>
-            {groupedDisplaySelection ? "Grouped Selection" : (attributes?.nodeType || "Entity")}
+            {groupedDisplaySelection ? "聚合节点" : (attributes?.nodeType || "知识实体")}
           </span>
         </div>
         <h3 style={{ margin: 0, color: GRAPH_THEME.ui.text.strong, fontSize: 20, fontWeight: 700, wordBreak: "break-word" }}>
@@ -383,34 +383,34 @@ export function GraphInspectorPanel({
         </div>
         {groupedDisplaySelection ? (
           <div style={groupedSelectionNoticeStyle}>
-            <div style={{ color: GRAPH_THEME.ui.text.strong, fontWeight: 600, marginBottom: 6 }}>This grouped item stays display-level until you explicitly enter Focused mode.</div>
+            <div style={{ color: GRAPH_THEME.ui.text.strong, fontWeight: 600, marginBottom: 6 }}>此聚合项目仅在显示层展示，直至进入聚焦模式。</div>
             <div style={{ color: GRAPH_THEME.ui.text.body, fontSize: 13, lineHeight: 1.6 }}>
               {canActivateFocused
-                ? `Canonical node available: ${effectiveNodeId}`
-                : (focusedUnavailableReason ?? "Focused mode is unavailable for the current selection.")}
+                ? `标准规范节点: ${effectiveNodeId}`
+                : (focusedUnavailableReason ?? "当前选择暂不支持聚焦模式。")}
             </div>
           </div>
         ) : null}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
           {attributes?.valid_from || attributes?.valid_until ? (
-            <span style={subtleChipStyle}>temporal</span>
+            <span style={subtleChipStyle}>时序实体</span>
           ) : null}
-          {attribution.length ? <span style={subtleChipStyle}>{attribution.length} source fields</span> : null}
-          {predictions.length ? <span style={subtleChipStyle}>{predictions.length} candidate links</span> : null}
+          {attribution.length ? <span style={subtleChipStyle}>{attribution.length} 条溯源字段</span> : null}
+          {predictions.length ? <span style={subtleChipStyle}>{predictions.length} 条候选预测</span> : null}
         </div>
       </div>
 
       {/* Temporal bounds */}
       {(attributes?.valid_from || attributes?.valid_until) ? (
         <div style={{ padding: "10px 12px", background: "rgba(233, 196, 122, 0.075)", border: "1px solid rgba(233, 196, 122, 0.22)", borderRadius: 8, fontSize: 12, color: GRAPH_THEME.palette.accent.selected, fontFamily: "monospace" }}>
-          {attributes?.valid_from ? <div>from: {attributes.valid_from}</div> : null}
-          {attributes?.valid_until ? <div>until: {attributes.valid_until}</div> : null}
+          {attributes?.valid_from ? <div>生效时间: {attributes.valid_from}</div> : null}
+          {attributes?.valid_until ? <div>失效时间: {attributes.valid_until}</div> : null}
         </div>
       ) : null}
 
       {/* Actions */}
       <section style={sectionStyle}>
-        <div style={sectionTitleStyle}>Actions</div>
+        <div style={sectionTitleStyle}>实体操作 (Actions)</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <button
             style={{ ...actionButtonStyle, width: "100%", justifyContent: "center", opacity: isRunningPredictions ? 0.7 : 1 }}
@@ -420,35 +420,35 @@ export function GraphInspectorPanel({
             {isRunningPredictions ? (
               <Loader2 size={14} className="animate-spin" style={{ marginRight: 6 }} />
             ) : null}
-            {isRunningPredictions ? "Running…" : "Run Link Prediction"}
+            {isRunningPredictions ? "正在计算预测…" : "执行链路预测 (Link Prediction)"}
           </button>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button style={secondaryActionButtonStyle} onClick={() => onDownloadProvenance("json")} disabled={!actionNodeId}>
-              Provenance JSON
+              导出溯源 JSON
             </button>
             <button style={secondaryActionButtonStyle} onClick={() => onDownloadProvenance("markdown")} disabled={!actionNodeId}>
-              Provenance MD
+              导出溯源 Markdown
             </button>
           </div>
         </div>
         <input
           value={predictionType}
           onChange={(event) => onPredictionTypeChange(event.target.value)}
-          placeholder="Optional candidate type filter, e.g. disease"
+          placeholder="可选候选实体类型过滤（例如：Disease / Person）"
           style={inputStyle}
         />
       </section>
 
       {/* Trace Path */}
       <section style={sectionStyle}>
-        <div style={sectionTitleStyle}>Trace Path</div>
+        <div style={sectionTitleStyle}>因果路径探测 (Trace Path)</div>
         <input
           value={pathTargetId}
           onChange={(event) => onPathTargetChange(event.target.value)}
-          placeholder="Target node ID"
+          placeholder="输入目标实体节点 ID"
           style={inputStyle}
         />
-        <button style={actionButtonStyle} onClick={onTracePath} disabled={!actionNodeId}>Trace Causal Path</button>
+        <button style={actionButtonStyle} onClick={onTracePath} disabled={!actionNodeId}>探测因果关联路径</button>
 
         {pathResult?.path?.length ? (
           <>
@@ -463,14 +463,14 @@ export function GraphInspectorPanel({
           </>
         ) : (
           <div style={emptyTextStyle}>
-            Choose a target or click a candidate prediction to prepare a path trace.
+            输入目标节点或点击候选预测以启动因果路径探测。
           </div>
         )}
       </section>
 
       {/* Candidate Links */}
       <details className="node-panel-collapse" open={predictions.length > 0}>
-        <summary className="node-panel-summary">Candidate Links</summary>
+        <summary className="node-panel-summary">候选关联预测 (Candidate Links)</summary>
         <div className="node-panel-body">
           {predictions.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -505,17 +505,17 @@ export function GraphInspectorPanel({
           ) : isRunningPredictions ? (
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: 8, color: "#8b949e", fontSize: 12 }}>
               <Loader2 size={13} className="animate-spin" />
-              <span>Computing candidate links…</span>
+              <span>正在计算候选关联…</span>
             </div>
           ) : (
-            <div style={emptyTextStyle}>Run link prediction to surface likely next-hop relationships.</div>
+            <div style={emptyTextStyle}>运行链路预测以探测潜在的下一跳语义关联。</div>
           )}
         </div>
       </details>
 
       {/* Source Attribution */}
       <details className="node-panel-collapse">
-        <summary className="node-panel-summary">Source Attribution</summary>
+        <summary className="node-panel-summary">数据源与证据归属 (Source Attribution)</summary>
         <div className="node-panel-body">
           {attribution.length ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -529,14 +529,14 @@ export function GraphInspectorPanel({
               ))}
             </div>
           ) : (
-            <div style={emptyTextStyle}>No explicit attribution metadata was found on this node.</div>
+            <div style={emptyTextStyle}>该节点暂未发现显式溯源元数据。</div>
           )}
         </div>
       </details>
 
       {/* Properties */}
       <details className="node-panel-collapse">
-        <summary className="node-panel-summary">Properties</summary>
+        <summary className="node-panel-summary">实体扩展属性 (Properties)</summary>
         <div className="node-panel-body">
           {propertyEntries.length ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -550,7 +550,7 @@ export function GraphInspectorPanel({
               ))}
             </div>
           ) : (
-            <div style={emptyTextStyle}>No additional properties are attached to this node.</div>
+            <div style={emptyTextStyle}>该节点无附加自定义扩展属性。</div>
           )}
         </div>
       </details>

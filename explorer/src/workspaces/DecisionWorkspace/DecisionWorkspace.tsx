@@ -11,11 +11,19 @@ function outcomeColor(outcome: string) {
   return { color: "var(--ws-text-muted)", bg: "rgba(255,255,255,0.04)", border: "rgba(255,255,255,0.1)" };
 }
 
+function outcomeLabel(outcome: string): string {
+  const o = (outcome ?? "").toLowerCase();
+  if (o.includes("approv") || o.includes("accept")) return "已核准 (Approved)";
+  if (o.includes("reject") || o.includes("denied") || o.includes("fail")) return "已驳回 (Rejected)";
+  if (o.includes("defer") || o.includes("pending") || o.includes("review")) return "待复核 (Pending)";
+  return outcome || "未知状态";
+}
+
 function OutcomeBadge({ outcome }: { outcome: OutcomeKind }) {
   const c = outcomeColor(outcome);
   return (
-    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: c.color, background: c.bg, border: `1px solid ${c.border}` }}>
-      {outcome || "unknown"}
+    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 800, letterSpacing: "0.08em", color: c.color, background: c.bg, border: `1px solid ${c.border}` }}>
+      {outcomeLabel(outcome)}
     </span>
   );
 }
@@ -69,8 +77,8 @@ function CausalFlow({ chain, loading }: { chain: ChainStep[]; loading: boolean }
   if (!chain.length) return (
     <div className="ws-empty">
       <div className="ws-empty-icon"><Info size={28} /></div>
-      <div className="ws-empty-title">No chain steps</div>
-      <div className="ws-empty-body">No causal chain steps were found for this decision.</div>
+      <div className="ws-empty-title">未发现因果链步骤</div>
+      <div className="ws-empty-body">当前决策记录未关联因果证据链步骤。</div>
     </div>
   );
   return (
@@ -105,7 +113,7 @@ export function DecisionWorkspace() {
       .then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const data = await r.json();
-        if (r.status === 207) setError(data.message || "Warning: Partial success loading decisions.");
+        if (r.status === 207) setError(data.message || "提示：部分决策加载成功。");
         return data;
       })
       .then((data) => {
@@ -115,7 +123,7 @@ export function DecisionWorkspace() {
       })
       .catch((e) => {
         if (e?.name !== "AbortError") {
-          setError(e instanceof Error ? e.message : "Failed to load decisions.");
+          setError(e instanceof Error ? e.message : "获取决策记录失败。");
         }
       })
       .finally(() => {
@@ -142,7 +150,7 @@ export function DecisionWorkspace() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (res.status === 207 && !ctrl.signal.aborted) {
-        setError(data.message || "Warning: Partial success loading chain.");
+        setError(data.message || "提示：部分因果链加载成功。");
       }
       if (!ctrl.signal.aborted) setChain(data.chain || []);
     } catch (e) {
@@ -167,13 +175,13 @@ export function DecisionWorkspace() {
   return (
     <div className="ws-page" style={{ flexDirection: "row" }}>
       {/* ── Sidebar list ── */}
-      <div className="ws-sidebar" style={{ width: 290 }}>
+      <div className="ws-sidebar" style={{ width: 300 }}>
         <div className="ws-sidebar-header">
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <div style={{ width: 30, height: 30, borderRadius: 9, background: "var(--ws-accent-soft)", border: "1px solid var(--ws-border-strong)", display: "grid", placeItems: "center", color: "var(--ws-accent)", flexShrink: 0 }}>
               <Scale size={15} />
             </div>
-            <div style={{ color: "var(--ws-text)", fontSize: 14, fontWeight: 700 }}>Decisions</div>
+            <div style={{ color: "var(--ws-text)", fontSize: 14, fontWeight: 700 }}>决策证据记录 (Decisions)</div>
             {decisions.length > 0 && !listLoading && (
               <span className="ws-pill ws-pill--mono" style={{ marginLeft: "auto" }}>{decisions.length}</span>
             )}
@@ -183,7 +191,7 @@ export function DecisionWorkspace() {
             <input
               className="ws-input"
               type="text"
-              placeholder="Filter by ID, category, outcome…"
+              placeholder="按 ID、类别或结论筛选…"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               style={{ paddingLeft: 30, fontSize: 12 }}
@@ -198,8 +206,8 @@ export function DecisionWorkspace() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="ws-empty" style={{ padding: "28px 12px" }}>
-              <div className="ws-empty-title">{decisions.length === 0 ? "No decisions" : "No matches"}</div>
-              <div className="ws-empty-body">{decisions.length === 0 ? "No decisions available in the graph." : "Adjust your filter."}</div>
+              <div className="ws-empty-title">{decisions.length === 0 ? "暂无决策记录" : "无匹配项"}</div>
+              <div className="ws-empty-body">{decisions.length === 0 ? "图谱中暂无已收录的决策实体。" : "请调整筛选关键词。"}</div>
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -242,7 +250,7 @@ export function DecisionWorkspace() {
             <div style={{ marginBottom: 28 }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 10 }}>
                 <div>
-                  <div className="ws-eyebrow" style={{ marginBottom: 6 }}>Decision Record</div>
+                  <div className="ws-eyebrow" style={{ marginBottom: 6 }}>决策证据条目 (Decision Record)</div>
                   <h2 className="ws-title">{selected.decision_id}</h2>
                 </div>
                 {selected.outcome && <OutcomeBadge outcome={selected.outcome} />}
@@ -256,9 +264,9 @@ export function DecisionWorkspace() {
             <div className="ws-card" style={{ padding: 22 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
                 <div style={{ width: 8, height: 8, borderRadius: 999, background: "linear-gradient(135deg, var(--ws-accent), var(--ws-amber))", boxShadow: "0 0 10px rgba(74,163,255,0.4)" }} />
-                <div style={{ color: "var(--ws-text)", fontSize: 14, fontWeight: 700 }}>Causal Chain</div>
+                <div style={{ color: "var(--ws-text)", fontSize: 14, fontWeight: 700 }}>因果证据推导链 (Causal Chain)</div>
                 {chain.length > 0 && !chainLoading && (
-                  <span className="ws-pill ws-pill--accent" style={{ marginLeft: "auto" }}>{chain.length} step{chain.length !== 1 ? "s" : ""}</span>
+                  <span className="ws-pill ws-pill--accent" style={{ marginLeft: "auto" }}>{chain.length} 个推导步骤</span>
                 )}
               </div>
               <CausalFlow chain={chain} loading={chainLoading} />
@@ -268,8 +276,8 @@ export function DecisionWorkspace() {
           <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", zIndex: 1 }}>
             <div className="ws-empty">
               <div className="ws-empty-icon"><Scale size={32} /></div>
-              <div className="ws-empty-title">No decision selected</div>
-              <div className="ws-empty-body">Select a decision from the list to inspect its causal chain and metadata.</div>
+              <div className="ws-empty-title">未选定决策实体</div>
+              <div className="ws-empty-body">请从左侧列表选择一项决策记录，以审计其推导证据链与元数据。</div>
             </div>
           </div>
         )}

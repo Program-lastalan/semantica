@@ -29,16 +29,16 @@ export function DiffMergeWorkspace() {
       const data = await res.json();
       if (data.merged_into) {
         setStatus("success");
-        setMsg(`Merged → ${data.merged_into} · ${data.edges_updated ?? 0} edges redirected`);
+        setMsg(`融合成功 → ${data.merged_into} · 已重定向 ${data.edges_updated ?? 0} 条关联关系边`);
         logEvent("merge", `Merged ${duplicateId} → ${data.merged_into} · ${data.edges_updated ?? 0} edges redirected`, {
           primary: data.merged_into, duplicate: duplicateId, edgesUpdated: data.edges_updated,
         });
       } else {
-        throw new Error(data.detail || "Unexpected response");
+        throw new Error(data.detail || "服务端返回异常响应");
       }
     } catch (e: unknown) {
       setStatus("error");
-      setMsg(e instanceof Error ? e.message : "Merge failed");
+      setMsg(e instanceof Error ? e.message : "实体融合执行失败");
     }
   }
 
@@ -51,36 +51,36 @@ export function DiffMergeWorkspace() {
             <GitMerge size={20} />
           </div>
           <div>
-            <h2 className="ws-title" style={{ fontSize: 18 }}>Entity Diff &amp; Merge</h2>
-            <div className="ws-body" style={{ marginTop: 2 }}>Compare suspected duplicates side-by-side and reconcile them into a single canonical entity.</div>
+            <h2 className="ws-title" style={{ fontSize: 18 }}>实体差异比对与融合 (Diff &amp; Merge)</h2>
+            <div className="ws-body" style={{ marginTop: 2 }}>并排比对疑似重复的知识实体，并将其属性与关系重定向消歧至单一标准实体。</div>
           </div>
         </div>
 
         {/* ID inputs */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 12, alignItems: "end" }}>
           <div>
-            <label className="ws-label">Primary Node ID (keep)</label>
-            <input className="ws-input" value={primaryId} onChange={(e) => { setPrimaryId(e.target.value); setStatus("idle"); }} placeholder="e.g. n-primary-1" />
+            <label className="ws-label">主实体节点 ID（保留）</label>
+            <input className="ws-input" value={primaryId} onChange={(e) => { setPrimaryId(e.target.value); setStatus("idle"); }} placeholder="例如：n-primary-1" />
           </div>
           <div style={{ paddingBottom: 2, color: "var(--ws-text-dim)" }}>
             <ArrowRight size={18} />
           </div>
           <div>
-            <label className="ws-label">Duplicate Node ID (remove)</label>
-            <input className="ws-input" value={duplicateId} onChange={(e) => { setDuplicateId(e.target.value); setStatus("idle"); }} placeholder="e.g. n-dup-2" />
+            <label className="ws-label">重复实体节点 ID（融合移除）</label>
+            <input className="ws-input" value={duplicateId} onChange={(e) => { setDuplicateId(e.target.value); setStatus("idle"); }} placeholder="例如：n-dup-2" />
           </div>
         </div>
 
         {/* Diff table */}
         <div className="ws-card" style={{ padding: 0, overflow: "hidden" }}>
           <div style={{ padding: "6px 16px", background: "rgba(242,182,109,0.06)", borderBottom: "1px solid rgba(242,182,109,0.15)", display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 10, fontWeight: 700, color: "var(--ws-amber)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Sample preview</span>
-            <span style={{ fontSize: 11, color: "var(--ws-text-dim)" }}>— field comparison will load from the graph once the backend is connected</span>
+            <span style={{ fontSize: 10, fontWeight: 700, color: "var(--ws-amber)", letterSpacing: "0.08em", textTransform: "uppercase" }}>示例预览 (Sample)</span>
+            <span style={{ fontSize: 11, color: "var(--ws-text-dim)" }}>— 属性字段比对将在连接图谱后端后实时载入</span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "140px 1fr 1fr", background: "rgba(0,0,0,0.28)", borderBottom: "1px solid var(--ws-border)" }}>
-            <div style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: "var(--ws-text-dim)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Field</div>
-            <div style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: "var(--ws-accent)", letterSpacing: "0.08em", textTransform: "uppercase", borderLeft: "1px solid var(--ws-border)" }}>Primary (keep)</div>
-            <div style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: "#fca5a5", letterSpacing: "0.08em", textTransform: "uppercase", borderLeft: "1px solid var(--ws-border)" }}>Duplicate (remove)</div>
+            <div style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: "var(--ws-text-dim)", letterSpacing: "0.08em", textTransform: "uppercase" }}>属性字段</div>
+            <div style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: "var(--ws-accent)", letterSpacing: "0.08em", textTransform: "uppercase", borderLeft: "1px solid var(--ws-border)" }}>主实体（保留）</div>
+            <div style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: "#fca5a5", letterSpacing: "0.08em", textTransform: "uppercase", borderLeft: "1px solid var(--ws-border)" }}>重复实体（融合）</div>
           </div>
           {MOCK_FIELDS.map((row) => (
             <div key={row.label} style={{ display: "grid", gridTemplateColumns: "140px 1fr 1fr", borderBottom: "1px solid rgba(74,163,255,0.06)", background: row.differs ? "rgba(242,182,109,0.03)" : "transparent" }}>
@@ -88,7 +88,7 @@ export function DiffMergeWorkspace() {
               <div style={{ padding: "12px 16px", fontSize: 13, color: "var(--ws-text)", borderLeft: "1px solid var(--ws-border)" }}>{row.primary}</div>
               <div style={{ padding: "12px 16px", fontSize: 13, color: row.differs ? "#fbbf24" : "var(--ws-text)", fontWeight: row.differs ? 700 : 400, borderLeft: "1px solid var(--ws-border)" }}>
                 {row.duplicate}
-                {row.differs && <span className="ws-pill ws-pill--amber" style={{ marginLeft: 8, fontSize: 9 }}>diff</span>}
+                {row.differs && <span className="ws-pill ws-pill--amber" style={{ marginLeft: 8, fontSize: 9 }}>差异 (diff)</span>}
               </div>
             </div>
           ))}
@@ -112,7 +112,7 @@ export function DiffMergeWorkspace() {
             disabled={status === "loading" || !primaryId || !duplicateId}
             style={{ marginLeft: "auto" }}
           >
-            {status === "loading" ? <><Loader2 size={14} className="ws-spin" />Merging…</> : <><GitMerge size={14} />Confirm Merge</>}
+            {status === "loading" ? <><Loader2 size={14} className="ws-spin" />正在融合…</> : <><GitMerge size={14} />确认执行实体融合</>}
           </button>
         </div>
       </div>

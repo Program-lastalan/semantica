@@ -190,9 +190,9 @@ export function KGOverviewTab() {
   const totalEdges = stats?.edge_count ?? 0;
 
   const statCards = [
-    { label: "Nodes",   value: totalNodes.toLocaleString(), color: "var(--ws-accent)",  sub: `${nodeTypeEntries.length} types` },
-    { label: "Edges",   value: totalEdges.toLocaleString(), color: "var(--ws-green)",   sub: `${edgeTypeEntries.length} rel. types` },
-    { label: "Density", value: totalNodes > 1 ? ((totalEdges / (totalNodes * (totalNodes - 1))) * 100).toFixed(3) + "%" : "—", color: "var(--ws-purple)", sub: "graph density" },
+    { label: "知识实体 (Nodes)",   value: totalNodes.toLocaleString(), color: "var(--ws-accent)",  sub: `${nodeTypeEntries.length} 种概念类型` },
+    { label: "语义关系 (Edges)",   value: totalEdges.toLocaleString(), color: "var(--ws-green)",   sub: `${edgeTypeEntries.length} 种谓词关系` },
+    { label: "拓扑密度 (Density)", value: totalNodes > 1 ? ((totalEdges / (totalNodes * (totalNodes - 1))) * 100).toFixed(3) + "%" : "—", color: "var(--ws-purple)", sub: "图结构稀疏度" },
   ];
 
   return (
@@ -210,17 +210,15 @@ export function KGOverviewTab() {
             <Network size={16} />
           </div>
           <div>
-            <div style={{ color: "var(--ws-text)", fontSize: 15, fontWeight: 700, lineHeight: 1 }}>KG Overview</div>
-            <div className="ws-body" style={{ fontSize: 11, marginTop: 2 }}>Node/edge counts, type distributions, and top connected nodes</div>
+            <div style={{ color: "var(--ws-text)", fontSize: 15, fontWeight: 700, lineHeight: 1 }}>知识图谱宏观概览 (KG Overview)</div>
+            <div className="ws-body" style={{ fontSize: 11, marginTop: 2 }}>实体与关系规模统计、概念类型分布与高度数核心节点</div>
           </div>
         </div>
         <button className="ws-btn ws-btn--ghost" onClick={() => void fetchOverview()} disabled={loading} style={{ padding: "6px 12px" }}>
           {loading ? <Loader2 size={13} className="ws-spin" /> : <RefreshCw size={13} />}
-          Refresh
+          刷新数据
         </button>
       </div>
-
-
 
       <div className="ws-scroll" style={{ flex: 1, padding: "18px 22px", display: "flex", flexDirection: "column", gap: 16 }}>
         {/* Stat cards */}
@@ -237,13 +235,13 @@ export function KGOverviewTab() {
         {/* Type breakdowns */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
           <div className="ws-card" style={{ padding: "16px 18px", gap: 8, display: "flex", flexDirection: "column" }}>
-            <div className="ws-eyebrow" style={{ marginBottom: 4 }}>Node Type Breakdown</div>
+            <div className="ws-eyebrow" style={{ marginBottom: 4 }}>实体概念类型分布 (Node Types)</div>
             {loading ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {[80, 65, 45, 35, 25].map((w, i) => <div key={i} className="ws-skeleton" style={{ height: 10, width: `${w}%` }} />)}
               </div>
             ) : nodeTypeEntries.length === 0 ? (
-              <div className="ws-body" style={{ fontSize: 12 }}>No data — load the graph first.</div>
+              <div className="ws-body" style={{ fontSize: 12 }}>暂无数据 — 请先加载图谱。</div>
             ) : (
               nodeTypeEntries.slice(0, 8).map(([type, count], i) => (
                 <TypeBar key={type} label={type} count={count} total={totalNodes || 1} color={NODE_COLORS[i % NODE_COLORS.length]} />
@@ -252,13 +250,13 @@ export function KGOverviewTab() {
           </div>
 
           <div className="ws-card" style={{ padding: "16px 18px", gap: 8, display: "flex", flexDirection: "column" }}>
-            <div className="ws-eyebrow" style={{ marginBottom: 4 }}>Edge Type Breakdown</div>
+            <div className="ws-eyebrow" style={{ marginBottom: 4 }}>关系谓词类型分布 (Edge Types)</div>
             {loading ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {[70, 55, 48, 30, 20].map((w, i) => <div key={i} className="ws-skeleton" style={{ height: 10, width: `${w}%` }} />)}
               </div>
             ) : edgeTypeEntries.length === 0 ? (
-              <div className="ws-body" style={{ fontSize: 12 }}>Edge type breakdown requires the stats endpoint to return edge_types.</div>
+              <div className="ws-body" style={{ fontSize: 12 }}>关系类型分布需要统计接口返回 edge_types。</div>
             ) : (
               edgeTypeEntries.slice(0, 8).map(([type, count], i) => (
                 <TypeBar key={type} label={type} count={count} total={totalEdges || 1} color={EDGE_COLORS[i % EDGE_COLORS.length]} />
@@ -270,7 +268,7 @@ export function KGOverviewTab() {
         {/* Top connected nodes */}
         {topNodes.length > 0 && (
           <div className="ws-card" style={{ padding: "16px 18px" }}>
-            <div className="ws-eyebrow" style={{ marginBottom: 12 }}>Top Connected Nodes (by degree)</div>
+            <div className="ws-eyebrow" style={{ marginBottom: 12 }}>高连接度核心实体排行（Top Connected by Degree）</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 8 }}>
               {topNodes.map(({ node, neighborCount }, rank) => (
                 <div key={node.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 12px", borderRadius: "var(--ws-radius-sm)", background: "rgba(0,0,0,0.18)", border: "1px solid var(--ws-border)" }}>
@@ -279,7 +277,7 @@ export function KGOverviewTab() {
                     <div style={{ color: "var(--ws-text)", fontSize: 12, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{node.content || node.id}</div>
                     <div className="ws-eyebrow" style={{ marginTop: 2, fontSize: 9 }}>{node.type}</div>
                   </div>
-                  <span className="ws-pill ws-pill--accent" style={{ fontSize: 10 }}>{neighborCount}</span>
+                  <span className="ws-pill ws-pill--accent" style={{ fontSize: 10 }}>{neighborCount} 邻接度</span>
                 </div>
               ))}
             </div>

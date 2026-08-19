@@ -70,9 +70,9 @@ type GraphStatsPayload = {
 type ConnectionStatus = 'checking' | 'online' | 'offline';
 
 const CONNECTION_STATUS_LABEL: Record<ConnectionStatus, string> = {
-  checking: 'Connecting…',
-  online: 'System Online',
-  offline: 'Backend Unreachable',
+  checking: '正在连接服务…',
+  online: '系统在线 (Online)',
+  offline: '后端服务不可达 (Offline)',
 };
 
 const queryClient = new QueryClient();
@@ -85,12 +85,12 @@ const PREVIEW_DOTS = Array.from({ length: 42 }, (_, i) => ({
 }));
 
 const navItems: NavItem[] = [
-  { id: 'explore', label: 'Knowledge Explorer', hint: 'Graph and vocabulary browsing', icon: Database },
-  { id: 'analyze', label: 'Analyze', hint: 'Query and inspect the dataset', icon: FileSearch },
-  { id: 'decisions', label: 'Decisions', hint: 'Decision chains and precedent review', icon: Scale },
-  { id: 'enrich', label: 'Enrich', hint: 'Import, export, and merge workflows', icon: GitBranchPlus },
-  { id: 'manage', label: 'Manage', hint: 'Lineage and governance tooling', icon: Settings2 },
-  { id: 'ontology-hub', label: 'Ontology Hub', hint: 'Schema governance, registry, and vocabulary management', icon: GitMerge },
+  { id: 'explore', label: '知识图谱探索', hint: '知识图谱拓扑与受控词表浏览', icon: Database },
+  { id: 'analyze', label: '语义分析与查询', hint: 'SPARQL 语义检索与规则推理机', icon: FileSearch },
+  { id: 'decisions', label: '决策证据链', hint: '决策因果链追溯与先例审计', icon: Scale },
+  { id: 'enrich', label: '知识增强与融合', hint: '图谱导入导出、实体对齐与差异合并', icon: GitBranchPlus },
+  { id: 'manage', label: '图谱治理与血缘', hint: 'PROV-O 数据血缘与图模式治理', icon: Settings2 },
+  { id: 'ontology-hub', label: '本体与概念中心', hint: '本体模式治理、SHACL 约束与词表管理', icon: GitMerge },
 ];
 
 const shellStyles = `
@@ -1485,7 +1485,7 @@ function WorkspaceShell({
 }
 
 function WorkspaceFallback() {
-  return <div className="workspace-loading">Loading workspace…</div>;
+  return <div className="workspace-loading">正在加载工作区组件…</div>;
 }
 
 function getNumberStat(payload: GraphStatsPayload, keys: Array<keyof GraphStatsPayload>) {
@@ -1552,40 +1552,40 @@ function WelcomeScreen({
 
   const isOnline = stats.status === 'online';
   const metrics: LandingMetric[] = [
-    { label: 'Knowledge nodes', value: formatMetric(stats.nodes, 'Live'), tone: 'cyan' },
-    { label: 'Relationships mapped', value: formatMetric(stats.edges, 'Ready'), tone: 'mint' },
-    { label: 'Graph modes', value: '3', tone: 'amber' },
-    { label: isOnline ? 'Dataset online' : 'Ready to explore', value: isOnline ? 'Active' : 'Standby', tone: 'rose' },
+    { label: '知识实体总数 (Nodes)', value: formatMetric(stats.nodes, '实时在线'), tone: 'cyan' },
+    { label: '语义关系总数 (Edges)', value: formatMetric(stats.edges, '已就绪'), tone: 'mint' },
+    { label: '图谱分析模式', value: '3 种', tone: 'amber' },
+    { label: isOnline ? '知识图谱库状态' : '探索就绪状态', value: isOnline ? '活跃运行中' : '待命模式', tone: 'rose' },
   ];
 
   const secondaryLaunchers: LandingAction[] = [
     {
-      label: 'Vocabulary',
-      description: 'Schemes and terms',
+      label: '受控词表 (Vocabulary)',
+      description: '概念分类体系与受控术语表',
       icon: Database,
       onClick: onOpenVocabulary,
     },
     {
-      label: 'Analyze',
-      description: 'Inference and queries',
+      label: '语义分析 (Analyze)',
+      description: 'SPARQL 查询与规则推理验证',
       icon: BrainCircuit,
       onClick: onOpenReasoning,
     },
     {
-      label: 'Decisions',
-      description: 'Chains and precedents',
+      label: '决策审计 (Decisions)',
+      description: '因果推导链与历史判例追踪',
       icon: Scale,
       onClick: onOpenDecisions,
     },
     {
-      label: 'Enrich',
-      description: 'Import and resolve',
+      label: '知识增强 (Enrich)',
+      description: '实体对齐、消歧与数据导入导出',
       icon: GitBranchPlus,
       onClick: onOpenImport,
     },
     {
-      label: 'Manage',
-      description: 'Lineage and ontology',
+      label: '图谱治理 (Manage)',
+      description: 'PROV-O 数据血缘与模式摘要',
       icon: ShieldCheck,
       onClick: onOpenManage,
     },
@@ -1602,33 +1602,32 @@ function WelcomeScreen({
               <div className="landing-status-dot" />
               <span className="landing-status-text">{CONNECTION_STATUS_LABEL[stats.status]}</span>
               <div className="landing-status-divider" />
-              <span className="landing-status-version">Semantica v2 · Semantic Intelligence</span>
+              <span className="landing-status-version">Semantica v2 · 语义智能知识图谱平台</span>
             </div>
 
             <div className="landing-kicker" aria-label="Product category">
               <span className="landing-kicker-mark" aria-hidden="true" />
-              Knowledge Explorer
+              知识图谱探索看板
             </div>
 
             <h1 className="landing-title">
-              Navigate knowledge<br />
-              like a <span>living system.</span>
+              像探索生命系统一样<br />
+              探索 <span>知识图谱。</span>
             </h1>
             <p className="landing-subtitle">
-              Semantica turns dense knowledge graphs into a navigable command center —
-              discovery, reasoning, provenance, distance intelligence, and decision context,
-              all in one interface.
+              Semantica 将稠密的知识图谱转化为可交互的智能指挥中心 ——
+              集实体发现、语义推理、数据血缘溯源、拓扑距离智能与决策上下文分析于一体。
             </p>
 
             <div className="landing-cta-row">
               <button className="landing-cta-primary" type="button" onClick={onOpenNetwork}>
                 <Network size={16} />
-                Open Semantica Explorer
+                进入知识图谱探索看板
                 <ArrowRight size={15} />
               </button>
               <button className="landing-cta-secondary" type="button" onClick={onOpenReasoning}>
                 <BrainCircuit size={15} />
-                Run Reasoning
+                启动规则推理机
               </button>
             </div>
           </div>
@@ -1639,15 +1638,15 @@ function WelcomeScreen({
               <div className="landing-preview-dot" />
               <div className="landing-preview-dot" />
               <div className="landing-preview-dot" />
-              <div className="landing-preview-tab">Semantica Explorer</div>
+              <div className="landing-preview-tab">Semantica 图谱探索</div>
             </div>
             <div className="landing-command-card">
               <div className="landing-command-icon">
                 <Search size={15} />
               </div>
               <div>
-                <div className="landing-command-label">Search command, node, or concept</div>
-                <div className="landing-command-meta">distance heatmap · focused view · causal path</div>
+                <div className="landing-command-label">搜索实体节点、谓词关系或概念类</div>
+                <div className="landing-command-meta">拓扑距离热力图 · 聚焦局部邻域 · 因果路径探测</div>
               </div>
             </div>
             <div className="landing-preview-orbit">
@@ -1687,16 +1686,16 @@ function WelcomeScreen({
               </svg>
             </div>
             <div className="landing-dossier-card">
-              <div className="landing-dossier-kicker">Entity Dossier</div>
+              <div className="landing-dossier-kicker">实体档案 (Dossier)</div>
               <div className="landing-dossier-title">NSRP1</div>
-              <div className="landing-dossier-row"><span>Distance band</span><strong>Near</strong></div>
-              <div className="landing-dossier-row"><span>Path coherence</span><strong>0.84</strong></div>
-              <div className="landing-dossier-row"><span>Provenance</span><strong>Audited</strong></div>
+              <div className="landing-dossier-row"><span>拓扑距离区间</span><strong>近邻 (Near)</strong></div>
+              <div className="landing-dossier-row"><span>路径连贯度</span><strong>0.84</strong></div>
+              <div className="landing-dossier-row"><span>数据溯源状态</span><strong>已审计</strong></div>
             </div>
             <div className="landing-timeline-card">
               <div className="landing-timeline-header">
-                <span className="landing-timeline-title">Temporal Evidence</span>
-                <span className="landing-timeline-badge">66% coverage</span>
+                <span className="landing-timeline-title">时序证据链 (Timeline)</span>
+                <span className="landing-timeline-badge">66% 覆盖度</span>
               </div>
               <div className="landing-timeline-track" />
               <div className="landing-timeline-labels">
@@ -1720,16 +1719,16 @@ function WelcomeScreen({
         {/* ── Workspace grid ── */}
         <section aria-label="Workspaces">
           <div className="landing-section-header">
-            <h2 className="landing-section-title">Workspaces</h2>
+            <h2 className="landing-section-title">核心工作区 (Workspaces)</h2>
             <div className="landing-section-line" />
           </div>
           <div className="landing-workspace-grid">
             <button className="landing-workspace-card landing-workspace-card--primary" type="button" onClick={onOpenNetwork}>
               <div>
-                <div className="landing-workspace-card-eyebrow">Primary Workspace</div>
-                <div className="landing-workspace-card-title">Semantica Explorer</div>
+                <div className="landing-workspace-card-eyebrow">核心图谱工作台</div>
+                <div className="landing-workspace-card-title">知识图谱探索看板 (Knowledge Explorer)</div>
                 <div className="landing-workspace-card-desc">
-                  Full graph, grouped communities, focused neighborhoods, and distance intelligence — all in one canvas.
+                  全图拓扑、Louvain 社区发现、局部邻域子图与拓扑距离智能 —— 一站式可视化画布。
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -1759,12 +1758,12 @@ function WelcomeScreen({
 
         {/* ── Capability band ── */}
         <section className="landing-capability-band" aria-label="Intelligence capabilities">
-          <div className="landing-capability-label">Intelligence Layer</div>
-          <div className="landing-capability"><Radar size={12} />Distance Heatmap</div>
-          <div className="landing-capability"><Network size={12} />Focused Neighborhood</div>
-          <div className="landing-capability"><GitMerge size={12} />Grouped Communities</div>
-          <div className="landing-capability"><Route size={12} />Trace Causal Path</div>
-          <div className="landing-capability"><ShieldCheck size={12} />Provenance Dossier</div>
+          <div className="landing-capability-label">智能分析矩阵</div>
+          <div className="landing-capability"><Radar size={12} />拓扑距离热力图</div>
+          <div className="landing-capability"><Network size={12} />聚焦局部邻域</div>
+          <div className="landing-capability"><GitMerge size={12} />Louvain 社区聚类</div>
+          <div className="landing-capability"><Route size={12} />因果路径探测</div>
+          <div className="landing-capability"><ShieldCheck size={12} />PROV-O 溯源档案</div>
         </section>
 
       </div>
@@ -1810,17 +1809,17 @@ export default function App() {
     if (activeWorkspace === 'explore') {
       return (
         <WorkspaceShell
-          title="Explore"
-          subtitle={exploreView === 'graph' ? undefined : "Browse the graph and switch views without leaving the workspace."}
-          kicker={exploreView === 'graph' ? 'Graph Studio' : 'Vocabulary Browser'}
+          title="知识图谱探索"
+          subtitle={exploreView === 'graph' ? undefined : "在统一工作区中浏览图谱拓扑结构并无缝切换视图。"}
+          kicker={exploreView === 'graph' ? '图谱工作台' : '受控词表浏览器'}
           compact
           tabs={
             <>
               <button className="workspace-tab" data-active={exploreView === 'graph'} onClick={() => setExploreView('graph')}>
-                Semantica Explorer
+                知识图谱看板 (Graph)
               </button>
               <button className="workspace-tab" data-active={exploreView === 'vocabulary'} onClick={() => setExploreView('vocabulary')}>
-                Vocabulary Browser
+                受控词表浏览器 (Vocabulary)
               </button>
             </>
           }
@@ -1842,16 +1841,16 @@ export default function App() {
     if (activeWorkspace === 'analyze') {
       return (
         <WorkspaceShell
-          title="Analyze"
-          subtitle="Query the active graph and test inference rules."
-          kicker={analyzeView === 'reasoning' ? 'Reasoning Engine' : 'SPARQL Query'}
+          title="语义分析与查询"
+          subtitle="对当前图谱执行 SPARQL 语义检索与演绎推理规则验证。"
+          kicker={analyzeView === 'reasoning' ? '规则推理引擎' : 'SPARQL 语义查询'}
           tabs={
             <>
               <button className="workspace-tab" data-active={analyzeView === 'reasoning'} onClick={() => setAnalyzeView('reasoning')}>
-                Reasoning Playground
+                规则推理实验室 (Reasoning)
               </button>
               <button className="workspace-tab" data-active={analyzeView === 'sparql'} onClick={() => setAnalyzeView('sparql')}>
-                SPARQL Querying
+                SPARQL 语义查询 (SPARQL)
               </button>
             </>
           }
@@ -1868,9 +1867,9 @@ export default function App() {
     if (activeWorkspace === 'decisions') {
       return (
         <WorkspaceShell
-          title="Decisions"
-          subtitle="Inspect decision chains, causal context, and precedent matches."
-          kicker="Decision Intelligence"
+          title="决策证据链"
+          subtitle="审计决策推导链条、因果上下文与历史判例相似度匹配。"
+          kicker="决策智能审计"
         >
           <ErrorBoundary key="decisions">
             <Suspense fallback={<WorkspaceFallback />}>
@@ -1884,22 +1883,22 @@ export default function App() {
     if (activeWorkspace === 'enrich') {
       return (
         <WorkspaceShell
-          title="Enrich"
-          subtitle="Import, export, reconcile, and audit graph entities."
-          kicker="Knowledge Audit"
+          title="知识增强与融合"
+          subtitle="执行知识图谱导入导出、实体对齐消歧与多版本差异融合。"
+          kicker="知识审计与融合"
           tabs={
             <>
               <button className="workspace-tab" data-active={enrichView === 'import'} onClick={() => setEnrichView('import')}>
-                Import and Export
+                数据导入与导出
               </button>
               <button className="workspace-tab" data-active={enrichView === 'merge'} onClick={() => setEnrichView('merge')}>
-                Diff and Merge
+                差异比对与合并 (Diff & Merge)
               </button>
               <button className="workspace-tab" data-active={enrichView === 'resolve'} onClick={() => setEnrichView('resolve')}>
-                Entity Resolution
+                实体对齐消歧 (Entity Resolution)
               </button>
               <button className="workspace-tab" data-active={enrichView === 'registry'} onClick={() => setEnrichView('registry')}>
-                Registry
+                服务注册表 (Registry)
               </button>
             </>
           }
@@ -1919,9 +1918,9 @@ export default function App() {
     if (activeWorkspace === 'ontology-hub') {
       return (
         <WorkspaceShell
-          title="Ontology Hub"
-          subtitle="Load, browse, edit, and govern ontologies and vocabularies."
-          kicker="Schema Governance"
+          title="本体与概念中心"
+          subtitle="加载、浏览、编辑与治理本体模式、SHACL 形状约束及受控词汇。"
+          kicker="本体模式治理"
           compact
         >
           <ErrorBoundary key="ontology-hub">
@@ -1941,19 +1940,19 @@ export default function App() {
 
     return (
       <WorkspaceShell
-        title="Manage"
-        subtitle="Review provenance, lineage, ontology, and governance context."
-        kicker="Graph Governance"
+        title="图谱治理与血缘"
+        subtitle="审查 PROV-O 数据血缘、知识图谱宏观概览与本体元数据治理。"
+        kicker="图谱治理套件"
         tabs={
           <>
             <button className="workspace-tab" data-active={manageView === 'lineage'} onClick={() => setManageView('lineage')}>
-              PROV-O Lineage
+              PROV-O 数据血缘
             </button>
             <button className="workspace-tab" data-active={manageView === 'kg-overview'} onClick={() => setManageView('kg-overview')}>
-              KG Overview
+              知识图谱概览
             </button>
             <button className="workspace-tab" data-active={manageView === 'ontology'} onClick={() => setManageView('ontology')}>
-              Ontology Summary
+              本体摘要
             </button>
           </>
         }
@@ -1977,7 +1976,7 @@ export default function App() {
       <style>{shellStyles}</style>
       <div className="app-shell">
         <aside className="app-rail">
-          <button className="brand-pill" title="Semantica Knowledge Explorer" onClick={() => setActiveWorkspace('welcome')} style={{ cursor: 'pointer', border: '1px solid rgba(127,208,255,0.18)' }}>SKE</button>
+          <button className="brand-pill" title="Semantica 知识图谱探索看板" onClick={() => setActiveWorkspace('welcome')} style={{ cursor: 'pointer', border: '1px solid rgba(127,208,255,0.18)' }}>SKE</button>
           {navItems.map(({ id, label, hint, icon: Icon }) => (
             <button
               key={id}

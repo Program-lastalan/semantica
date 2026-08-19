@@ -25,12 +25,12 @@ export type OntologyHubTab =
 const TAB_PARAM = "ontologyTab";
 
 const TABS: { id: OntologyHubTab; label: string; icon: typeof GitMerge }[] = [
-  { id: "registry", label: "Registry", icon: BookMarked },
-  { id: "editor", label: "Editor", icon: Sliders },
-  { id: "versions", label: "Versions", icon: Layers },
-  { id: "alignments", label: "Alignments", icon: GitMerge },
-  { id: "health", label: "Health", icon: HeartPulse },
-  { id: "shacl", label: "SHACL", icon: Shield },
+  { id: "registry", label: "本体注册表 (Registry)", icon: BookMarked },
+  { id: "editor", label: "本体模式编辑 (Editor)", icon: Sliders },
+  { id: "versions", label: "版本演化历程 (Versions)", icon: Layers },
+  { id: "alignments", label: "本体对齐映射 (Alignments)", icon: GitMerge },
+  { id: "health", label: "模式健康诊断 (Health)", icon: HeartPulse },
+  { id: "shacl", label: "SHACL 语义约束", icon: Shield },
 ];
 
 function readTabParam(): OntologyHubTab {

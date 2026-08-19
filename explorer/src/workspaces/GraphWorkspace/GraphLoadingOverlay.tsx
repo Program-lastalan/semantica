@@ -179,11 +179,11 @@ const LOADING_OVERLAY_CSS = `
 function formatLayoutSource(source: GraphLoadProgress["layoutSource"]) {
   switch (source) {
     case "provided":
-      return "Persisted layout";
+      return "已持久化坐标";
     case "carried":
-      return "Preserved layout";
+      return "继承前序布局";
     case "runtime":
-      return "Runtime layout";
+      return "实时力导向计算";
     default:
       return null;
   }
@@ -192,15 +192,15 @@ function formatLayoutSource(source: GraphLoadProgress["layoutSource"]) {
 function formatLayoutState(state: GraphLoadProgress["layoutState"]) {
   switch (state) {
     case "bootstrapping":
-      return "Bootstrapping";
+      return "初始化";
     case "running":
-      return "Settling";
+      return "迭代计算中";
     case "interactive":
-      return "Interactive";
+      return "交互响应就绪";
     case "stabilized":
-      return "Stable";
+      return "拓扑收敛";
     case "failed":
-      return "Fallback";
+      return "降级方案";
     default:
       return null;
   }
@@ -237,7 +237,7 @@ export function GraphLoadingOverlay({
   const [displayProgress, setDisplayProgress] = useState<GraphLoadProgress>(
     progress ?? createGraphLoadProgress({
       phase: "bootstrapping",
-      message: "Preparing graph session",
+      message: "正在初始化图谱会话",
       progressKind: "indeterminate",
     }),
   );
@@ -298,10 +298,10 @@ export function GraphLoadingOverlay({
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ color: "#ffffff", fontSize: 20, fontWeight: 700, letterSpacing: "-0.03em", marginBottom: 6 }}>
-                Could not load the graph
+                无法载入知识图谱数据
               </div>
               <div style={{ color: "#8fa8c6", fontSize: 13, lineHeight: 1.5 }}>
-                The Explorer API did not return graph data. Check that the backend is running and reachable, then try again.
+                后端服务未返回图谱数据。请检查后端服务是否已正常启动并可访问，然后重试。
               </div>
             </div>
           </div>
@@ -312,7 +312,7 @@ export function GraphLoadingOverlay({
             <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
               <button type="button" className="graph-stage-loader-retry" onClick={onRetry}>
                 <RefreshCw size={14} strokeWidth={2.2} aria-hidden />
-                Retry
+                重新尝试加载
               </button>
             </div>
           ) : null}
@@ -352,7 +352,7 @@ export function GraphLoadingOverlay({
           <div style={{ display: "inline-flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
             <div className="graph-stage-loader-beacon" aria-hidden="true" />
             <div style={{ color: "#d7e9fb", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Stage {activeProgress.stageIndex ?? 1}/{activeProgress.stageCount ?? GRAPH_LOAD_STAGE_SEQUENCE.length}
+              阶段 {activeProgress.stageIndex ?? 1}/{activeProgress.stageCount ?? GRAPH_LOAD_STAGE_SEQUENCE.length}
             </div>
           </div>
         </div>
@@ -372,13 +372,13 @@ export function GraphLoadingOverlay({
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline", marginBottom: 8 }}>
           <div style={{ color: "#dce9f6", fontSize: 12, fontWeight: 600 }}>
             {activeProgress.progressKind === "determinate" && activeProgress.total
-              ? `${(activeProgress.loaded ?? 0).toLocaleString()} / ${activeProgress.total.toLocaleString()} in current stage`
-              : "Working through this stage"}
+              ? `当前阶段进度: ${(activeProgress.loaded ?? 0).toLocaleString()} / ${activeProgress.total.toLocaleString()}`
+              : "正在执行当前阶段处理"}
           </div>
           <div style={{ color: "#90a8c5", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
             {activeProgress.progressKind === "determinate" && determinateRatio !== null
               ? `${Math.round(determinateRatio * 100)}%`
-              : "Live"}
+              : "进行中"}
           </div>
         </div>
 
@@ -391,11 +391,11 @@ export function GraphLoadingOverlay({
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
           <span style={loadingMetricStyle}>
             {activeProgress.nodesLoaded.toLocaleString()}
-            {activeProgress.nodesTotal ? ` / ${activeProgress.nodesTotal.toLocaleString()}` : ""} nodes
+            {activeProgress.nodesTotal ? ` / ${activeProgress.nodesTotal.toLocaleString()}` : ""} 个知识实体
           </span>
           <span style={loadingMetricStyle}>
             {activeProgress.edgesLoaded.toLocaleString()}
-            {activeProgress.edgesTotal ? ` / ${activeProgress.edgesTotal.toLocaleString()}` : ""} relationships
+            {activeProgress.edgesTotal ? ` / ${activeProgress.edgesTotal.toLocaleString()}` : ""} 条语义关联
           </span>
           {layoutSource ? (
             <span style={{ ...loadingMetricStyle, color: "#a9ddff", borderColor: withAlpha(GRAPH_THEME.palette.accent.hovered, 0.22) }}>
