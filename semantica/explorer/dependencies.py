@@ -29,7 +29,11 @@ def get_expected_api_key() -> Optional[str]:
 
 
 def anonymous_access_allowed() -> bool:
-    return os.environ.get("SEMANTICA_ALLOW_ANONYMOUS", "").strip().lower() == "true"
+    val = os.environ.get("SEMANTICA_ALLOW_ANONYMOUS")
+    if val is not None:
+        return val.strip().lower() in ("true", "1", "yes")
+    # When SEMANTICA_API_KEY is unset, allow anonymous access for local development
+    return os.environ.get("SEMANTICA_API_KEY") is None
 
 
 def is_valid_api_key(candidate: Optional[str]) -> bool:

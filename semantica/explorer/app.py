@@ -87,10 +87,23 @@ def create_app(
     settings = _read_explorer_settings()
     prov_path = provenance_storage_path or settings.get("provenance_storage_path")
     if session is None:
-        active_session = GraphSession(
-            ContextGraph(advanced_analytics=False),
-            provenance_storage_path=prov_path,
-        )
+        graph_path = os.environ.get("SEMANTICA_GRAPH_PATH") or os.environ.get("GRAPH_PATH")
+        if not graph_path and os.path.exists("demo_graph_export.json"):
+            graph_path = "demo_graph_export.json"
+        
+        if graph_path and os.path.exists(graph_path):
+            try:
+                active_session = GraphSession.from_file(graph_path, provenance_storage_path=prov_path)
+            except Exception:
+                active_session = GraphSession(
+                    ContextGraph(advanced_analytics=False),
+                    provenance_storage_path=prov_path,
+                )
+        else:
+            active_session = GraphSession(
+                ContextGraph(advanced_analytics=False),
+                provenance_storage_path=prov_path,
+            )
     else:
         active_session = session
         if prov_path is not None:
