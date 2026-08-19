@@ -41,6 +41,28 @@ from .groq import Groq
 from .openai import OpenAI
 from .huggingface import HuggingFaceLLM
 from .litellm import LiteLLM
+from .deepseek import DeepSeek
+from .qwen import Qwen, DashScope
+from .zhipu import ZhipuAI, GLM
+from .moonshot import Moonshot, Kimi
+from .siliconflow import SiliconFlow
+from .ollama import Ollama
+from .yi import Yi
 
-__all__ = ["Groq", "OpenAI", "HuggingFaceLLM", "LiteLLM"]
+__all__ = [
+    "Groq",
+    "OpenAI",
+    "HuggingFaceLLM",
+    "LiteLLM",
+    "DeepSeek",
+    "Qwen",
+    "DashScope",
+    "ZhipuAI",
+    "GLM",
+    "Moonshot",
+    "Kimi",
+    "SiliconFlow",
+    "Ollama",
+    "Yi",
+]
 

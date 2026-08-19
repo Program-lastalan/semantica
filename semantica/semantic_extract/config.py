@@ -97,7 +97,11 @@ class Config:
     def _load_env_vars(self):
         """Load configuration from environment variables."""
         # Common environment variable patterns
-        providers = ["openai", "gemini", "groq", "anthropic", "ollama", "novita"]
+        providers = [
+            "openai", "gemini", "groq", "anthropic", "ollama", "novita",
+            "deepseek", "qwen", "dashscope", "zhipu", "zhipuai", "moonshot",
+            "kimi", "siliconflow", "yi", "lingyi"
+        ]
         for provider in providers:
             env_key = f"{provider.upper()}_API_KEY"
             api_key = os.getenv(env_key)
@@ -105,6 +109,22 @@ class Config:
                 if provider not in self._configs:
                     self._configs[provider] = {}
                 self._configs[provider]["api_key"] = api_key
+        
+        # Handle provider aliases
+        if "dashscope" in self._configs and "qwen" not in self._configs:
+            self._configs["qwen"] = self._configs["dashscope"]
+        elif "qwen" in self._configs and "dashscope" not in self._configs:
+            self._configs["dashscope"] = self._configs["qwen"]
+            
+        if "zhipuai" in self._configs and "zhipu" not in self._configs:
+            self._configs["zhipu"] = self._configs["zhipuai"]
+        elif "zhipu" in self._configs and "zhipuai" not in self._configs:
+            self._configs["zhipuai"] = self._configs["zhipu"]
+            
+        if "moonshot" in self._configs and "kimi" not in self._configs:
+            self._configs["kimi"] = self._configs["moonshot"]
+        elif "kimi" in self._configs and "moonshot" not in self._configs:
+            self._configs["moonshot"] = self._configs["kimi"]
 
     def set_provider(self, name: str, **config):
         """Set provider config programmatically."""

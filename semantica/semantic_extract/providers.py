@@ -349,32 +349,17 @@ class BaseProvider:
                             client = instructor.from_openai(ollama_client, mode=instructor.Mode.JSON)
                         except ImportError:
                             pass
-                elif provider_name == "DeepSeekProvider" and self.client:
-                    # Try from_provider for DeepSeek
-                    if hasattr(instructor, "from_provider"):
-                        try:
-                            client = instructor.from_provider(
-                                provider=f"deepseek/{kwargs.get('model', self.model)}",
-                                api_key=self.api_key
-                            )
-                        except Exception:
-                            client = None
-
-                    if not client:
-                        # DeepSeek is OpenAI compatible
-                        try:
-                            from openai import OpenAI
-                            if isinstance(self.client, OpenAI):
-                                 client = instructor.from_openai(self.client, mode=instructor.Mode.JSON)
-                            else:
-                                 # Try creating fresh client
-                                 ds_client = OpenAI(
-                                     api_key=self.api_key, 
-                                     base_url="https://api.deepseek.com"
-                                 )
-                                 client = instructor.from_openai(ds_client, mode=instructor.Mode.JSON)
-                        except Exception:
-                            pass
+                elif provider_name in (
+                    "DeepSeekProvider", "QwenProvider", "DashScopeProvider",
+                    "ZhipuAIProvider", "MoonshotProvider", "SiliconFlowProvider",
+                    "YiProvider", "NovitaProvider"
+                ) and self.client:
+                    try:
+                        from openai import OpenAI
+                        if isinstance(self.client, OpenAI):
+                            client = instructor.from_openai(self.client, mode=instructor.Mode.JSON)
+                    except Exception:
+                        pass
 
                 # Global LiteLLM support - if litellm is passed in kwargs or config
                 if not client and (kwargs.get("litellm") or self.config.get("litellm")):
@@ -1013,12 +998,21 @@ class OllamaProvider(BaseProvider):
 
 
 class DeepSeekProvider(BaseProvider):
-    def __init__(self, api_key: Optional[str] = None, model: str = "deepseek-chat", **kwargs):
+    """DeepSeek API provider (deepseek-chat / deepseek-reasoner)."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = "deepseek-chat",
+        base_url: str = "https://api.deepseek.com",
+        **kwargs,
+    ):
         super().__init__(**kwargs)
         self.api_key = api_key or config.get_api_key("deepseek")
-        self.base_url = "https://api.deepseek.com/v1"
+        self.base_url = base_url.rstrip("/")
+        if not self.base_url.endswith("/v1") and not self.base_url.endswith(".com"):
+            self.base_url = f"{self.base_url}/v1"
         self.model = model
-        self.base_url = "https://api.deepseek.com/v1"
         self.client = None
         self._init_client()
 
@@ -1058,14 +1052,315 @@ class DeepSeekProvider(BaseProvider):
         create_kwargs = {
             "model": kwargs.get("model", self.model),
             "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"},
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        try:
+            response = self.client.chat.completions.create(**create_kwargs)
+            return self._parse_json(response.choices[0].message.content)
+        except Exception:
+            # Fallback without response_format if model/endpoint does not support json_object mode
+            create_kwargs.pop("response_format", None)
+            response = self.client.chat.completions.create(**create_kwargs)
+            return self._parse_json(response.choices[0].message.content)
+
+
+class QwenProvider(BaseProvider):
+    """Alibaba Cloud DashScope / 通义千问 Qwen provider."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = "qwen-plus",
+        base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        self.api_key = api_key or config.get_api_key("dashscope") or config.get_api_key("qwen")
+        self.base_url = base_url
+        self.model = model
+        self.client = None
+        self._init_client()
+
+    def _init_client(self):
+        try:
+            from openai import OpenAI
+
+            if self.api_key:
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+        except (ImportError, OSError):
+            self.client = None
+            self.logger.warning("openai library not installed for Qwen provider.")
+
+    def is_available(self) -> bool:
+        return self.client is not None
+
+    def generate(self, prompt: str, **kwargs) -> str:
+        if not self.client:
+            raise ProcessingError("Qwen client not initialized. Set DASHSCOPE_API_KEY or QWEN_API_KEY.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
         }
         self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
 
         response = self.client.chat.completions.create(**create_kwargs)
+        return response.choices[0].message.content
+
+    def generate_structured(self, prompt: str, **kwargs) -> Union[dict, list]:
+        if not self.client:
+            raise ProcessingError("Qwen client not initialized.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"},
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
         try:
+            response = self.client.chat.completions.create(**create_kwargs)
             return self._parse_json(response.choices[0].message.content)
-        except Exception as e:
-            raise ProcessingError(f"Failed to parse JSON from DeepSeek response: {e}")
+        except Exception:
+            create_kwargs.pop("response_format", None)
+            response = self.client.chat.completions.create(**create_kwargs)
+            return self._parse_json(response.choices[0].message.content)
+
+
+class ZhipuAIProvider(BaseProvider):
+    """Zhipu AI / 智谱 GLM provider."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = "glm-4-plus",
+        base_url: str = "https://open.bigmodel.cn/api/paas/v4",
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        self.api_key = api_key or config.get_api_key("zhipuai") or config.get_api_key("zhipu")
+        self.base_url = base_url
+        self.model = model
+        self.client = None
+        self._init_client()
+
+    def _init_client(self):
+        try:
+            from openai import OpenAI
+
+            if self.api_key:
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+        except (ImportError, OSError):
+            self.client = None
+            self.logger.warning("openai library not installed for ZhipuAI provider.")
+
+    def is_available(self) -> bool:
+        return self.client is not None
+
+    def generate(self, prompt: str, **kwargs) -> str:
+        if not self.client:
+            raise ProcessingError("ZhipuAI client not initialized. Set ZHIPUAI_API_KEY or ZHIPU_API_KEY.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return response.choices[0].message.content
+
+    def generate_structured(self, prompt: str, **kwargs) -> Union[dict, list]:
+        if not self.client:
+            raise ProcessingError("ZhipuAI client not initialized.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return self._parse_json(response.choices[0].message.content)
+
+
+class MoonshotProvider(BaseProvider):
+    """Moonshot AI / Kimi provider."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = "moonshot-v1-8k",
+        base_url: str = "https://api.moonshot.cn/v1",
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        self.api_key = api_key or config.get_api_key("moonshot") or config.get_api_key("kimi")
+        self.base_url = base_url
+        self.model = model
+        self.client = None
+        self._init_client()
+
+    def _init_client(self):
+        try:
+            from openai import OpenAI
+
+            if self.api_key:
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+        except (ImportError, OSError):
+            self.client = None
+            self.logger.warning("openai library not installed for Moonshot provider.")
+
+    def is_available(self) -> bool:
+        return self.client is not None
+
+    def generate(self, prompt: str, **kwargs) -> str:
+        if not self.client:
+            raise ProcessingError("Moonshot client not initialized. Set MOONSHOT_API_KEY or KIMI_API_KEY.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return response.choices[0].message.content
+
+    def generate_structured(self, prompt: str, **kwargs) -> Union[dict, list]:
+        if not self.client:
+            raise ProcessingError("Moonshot client not initialized.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return self._parse_json(response.choices[0].message.content)
+
+
+class SiliconFlowProvider(BaseProvider):
+    """SiliconFlow / 硅基流动 provider (hosting DeepSeek, Qwen, BGE, etc.)."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = "deepseek-ai/DeepSeek-V3",
+        base_url: str = "https://api.siliconflow.cn/v1",
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        self.api_key = api_key or config.get_api_key("siliconflow")
+        self.base_url = base_url
+        self.model = model
+        self.client = None
+        self._init_client()
+
+    def _init_client(self):
+        try:
+            from openai import OpenAI
+
+            if self.api_key:
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+        except (ImportError, OSError):
+            self.client = None
+            self.logger.warning("openai library not installed for SiliconFlow provider.")
+
+    def is_available(self) -> bool:
+        return self.client is not None
+
+    def generate(self, prompt: str, **kwargs) -> str:
+        if not self.client:
+            raise ProcessingError("SiliconFlow client not initialized. Set SILICONFLOW_API_KEY.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return response.choices[0].message.content
+
+    def generate_structured(self, prompt: str, **kwargs) -> Union[dict, list]:
+        if not self.client:
+            raise ProcessingError("SiliconFlow client not initialized.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"},
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        try:
+            response = self.client.chat.completions.create(**create_kwargs)
+            return self._parse_json(response.choices[0].message.content)
+        except Exception:
+            create_kwargs.pop("response_format", None)
+            response = self.client.chat.completions.create(**create_kwargs)
+            return self._parse_json(response.choices[0].message.content)
+
+
+class YiProvider(BaseProvider):
+    """01.AI / 零一万物 Yi provider."""
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = "yi-lightning",
+        base_url: str = "https://api.lingyiwanwu.com/v1",
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        self.api_key = api_key or config.get_api_key("yi") or config.get_api_key("lingyi")
+        self.base_url = base_url
+        self.model = model
+        self.client = None
+        self._init_client()
+
+    def _init_client(self):
+        try:
+            from openai import OpenAI
+
+            if self.api_key:
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+        except (ImportError, OSError):
+            self.client = None
+            self.logger.warning("openai library not installed for Yi provider.")
+
+    def is_available(self) -> bool:
+        return self.client is not None
+
+    def generate(self, prompt: str, **kwargs) -> str:
+        if not self.client:
+            raise ProcessingError("Yi client not initialized. Set YI_API_KEY or LINGYI_API_KEY.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return response.choices[0].message.content
+
+    def generate_structured(self, prompt: str, **kwargs) -> Union[dict, list]:
+        if not self.client:
+            raise ProcessingError("Yi client not initialized.")
+
+        create_kwargs = {
+            "model": kwargs.get("model", self.model),
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        self._add_if_set(create_kwargs, kwargs, "temperature", "max_tokens")
+
+        response = self.client.chat.completions.create(**create_kwargs)
+        return self._parse_json(response.choices[0].message.content)
 
 
 class NovitaProvider(BaseProvider):
@@ -1508,7 +1803,15 @@ class ProviderPool:
             "ollama": OllamaProvider,
             "huggingface_llm": HuggingFaceLLMProvider,
             "deepseek": DeepSeekProvider,
-             "novita": NovitaProvider,
+            "novita": NovitaProvider,
+            "qwen": QwenProvider,
+            "dashscope": QwenProvider,
+            "zhipu": ZhipuAIProvider,
+            "zhipuai": ZhipuAIProvider,
+            "moonshot": MoonshotProvider,
+            "kimi": MoonshotProvider,
+            "siliconflow": SiliconFlowProvider,
+            "yi": YiProvider,
         }
 
         provider_class = builtin.get(name.lower())

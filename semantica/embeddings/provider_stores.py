@@ -266,6 +266,127 @@ class FastEmbedStore(ProviderStore):
             raise ProcessingError(f"Failed to get FastEmbed batch embeddings: {e}")
 
 
+class SiliconFlowEmbeddingStore(ProviderStore):
+    """SiliconFlow embedding API store (supporting BAAI/bge-m3, BAAI/bge-large-zh-v1.5, etc.)."""
+
+    def __init__(self, **config):
+        super().__init__(**config)
+        self.api_key = config.get("api_key") or os.getenv("SILICONFLOW_API_KEY")
+        self.model = config.get("model", "BAAI/bge-m3")
+        self.base_url = config.get("base_url", "https://api.siliconflow.cn/v1")
+        self.client = None
+        if self.api_key:
+            try:
+                from openai import OpenAI
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+            except (ImportError, OSError):
+                self.logger.warning("OpenAI library not installed for SiliconFlow embeddings")
+
+    def embed(self, text: str, **options) -> np.ndarray:
+        if not self.client:
+            raise ProcessingError("SiliconFlow client not initialized. Set SILICONFLOW_API_KEY.")
+
+        try:
+            response = self.client.embeddings.create(
+                model=options.get("model", self.model),
+                input=text
+            )
+            return np.array(response.data[0].embedding, dtype=np.float32)
+        except Exception as e:
+            self.logger.error(f"Failed to get SiliconFlow embedding: {e}")
+            raise ProcessingError(f"Failed to get SiliconFlow embedding: {e}")
+
+    def embed_batch(self, texts: List[str], **options) -> np.ndarray:
+        if not self.client:
+            raise ProcessingError("SiliconFlow client not initialized. Set SILICONFLOW_API_KEY.")
+
+        try:
+            response = self.client.embeddings.create(
+                model=options.get("model", self.model),
+                input=texts
+            )
+            embeddings = [item.embedding for item in response.data]
+            return np.array(embeddings, dtype=np.float32)
+        except Exception as e:
+            self.logger.error(f"Failed to get SiliconFlow batch embeddings: {e}")
+            raise ProcessingError(f"Failed to get SiliconFlow batch embeddings: {e}")
+
+
+class DashScopeEmbeddingStore(ProviderStore):
+    """Alibaba DashScope / 通义千问 embedding API store (text-embedding-v3, text-embedding-v2)."""
+
+    def __init__(self, **config):
+        super().__init__(**config)
+        self.api_key = config.get("api_key") or os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY")
+        self.model = config.get("model", "text-embedding-v3")
+        self.base_url = config.get("base_url", "https://dashscope.aliyuncs.com/compatible-mode/v1")
+        self.client = None
+        if self.api_key:
+            try:
+                from openai import OpenAI
+                self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+            except (ImportError, OSError):
+                self.logger.warning("OpenAI library not installed for DashScope embeddings")
+
+    def embed(self, text: str, **options) -> np.ndarray:
+        if not self.client:
+            raise ProcessingError("DashScope client not initialized. Set DASHSCOPE_API_KEY or QWEN_API_KEY.")
+
+        try:
+            response = self.client.embeddings.create(
+                model=options.get("model", self.model),
+                input=text
+            )
+            return np.array(response.data[0].embedding, dtype=np.float32)
+        except Exception as e:
+            self.logger.error(f"Failed to get DashScope embedding: {e}")
+            raise ProcessingError(f"Failed to get DashScope embedding: {e}")
+
+    def embed_batch(self, texts: List[str], **options) -> np.ndarray:
+        if not self.client:
+            raise ProcessingError("DashScope client not initialized. Set DASHSCOPE_API_KEY or QWEN_API_KEY.")
+
+        try:
+            response = self.client.embeddings.create(
+                model=options.get("model", self.model),
+                input=texts
+            )
+            embeddings = [item.embedding for item in response.data]
+            return np.array(embeddings, dtype=np.float32)
+        except Exception as e:
+            self.logger.error(f"Failed to get DashScope batch embeddings: {e}")
+            raise ProcessingError(f"Failed to get DashScope batch embeddings: {e}")
+
+
+class OllamaEmbeddingStore(ProviderStore):
+    """Ollama local embedding store (bge-m3, nomic-embed-text, etc.)."""
+
+    def __init__(self, **config):
+        super().__init__(**config)
+        self.base_url = config.get("base_url", "http://localhost:11434")
+        self.model = config.get("model", "bge-m3")
+        self.client = None
+        try:
+            import ollama
+            self.client = ollama.Client(host=self.base_url)
+        except (ImportError, OSError):
+            self.logger.warning("ollama library not installed for Ollama embeddings")
+
+    def embed(self, text: str, **options) -> np.ndarray:
+        if not self.client:
+            raise ProcessingError("Ollama client not initialized. Make sure Ollama is running.")
+
+        try:
+            response = self.client.embeddings(
+                model=options.get("model", self.model),
+                prompt=text
+            )
+            return np.array(response["embedding"], dtype=np.float32)
+        except Exception as e:
+            self.logger.error(f"Failed to get Ollama embedding: {e}")
+            raise ProcessingError(f"Failed to get Ollama embedding: {e}")
+
+
 class ProviderStoreFactory:
     """Factory for creating provider stores."""
 
@@ -275,7 +396,7 @@ class ProviderStoreFactory:
         Create provider store.
 
         Args:
-            provider: Provider name (openai, bge, fastembed)
+            provider: Provider name (openai, bge, fastembed, siliconflow, dashscope, qwen, ollama)
             **config: Provider configuration
 
         Returns:
@@ -285,10 +406,14 @@ class ProviderStoreFactory:
             "openai": OpenAIStore,
             "bge": BGEStore,
             "fastembed": FastEmbedStore,
+            "siliconflow": SiliconFlowEmbeddingStore,
+            "dashscope": DashScopeEmbeddingStore,
+            "qwen": DashScopeEmbeddingStore,
+            "ollama": OllamaEmbeddingStore,
         }
 
         store_class = providers.get(provider.lower())
         if not store_class:
-            raise ValueError(f"Unsupported provider: {provider}")
+            raise ValueError(f"Unsupported provider: {provider}. Supported: {list(providers.keys())}")
 
         return store_class(**config)
