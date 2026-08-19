@@ -1,0 +1,917 @@
+{
+  "graph_id": "semantica_chinese_enterprise_demo",
+  "nodes": [
+    {
+      "id": "org_deepseek",
+      "content": "DeepSeek (深度求索)",
+      "label": "DeepSeek (深度求索)",
+      "type": "Company",
+      "properties": {
+        "founded": 2023,
+        "city": "杭州",
+        "sector": "人工智能/通用大模型",
+        "valuation": "100亿+ RMB",
+        "x": -250,
+        "y": -120
+      },
+      "metadata": {
+        "founded": 2023,
+        "city": "杭州",
+        "sector": "人工智能/通用大模型",
+        "valuation": "100亿+ RMB",
+        "x": -250,
+        "y": -120
+      }
+    },
+    {
+      "id": "org_highflyer",
+      "content": "幻方量化 (High-Flyer)",
+      "label": "幻方量化 (High-Flyer)",
+      "type": "Company",
+      "properties": {
+        "founded": 2015,
+        "city": "杭州",
+        "sector": "量化对冲基金/AI超算",
+        "aum": "600亿 RMB",
+        "x": -380,
+        "y": -180
+      },
+      "metadata": {
+        "founded": 2015,
+        "city": "杭州",
+        "sector": "量化对冲基金/AI超算",
+        "aum": "600亿 RMB",
+        "x": -380,
+        "y": -180
+      }
+    },
+    {
+      "id": "org_alibaba",
+      "content": "阿里巴巴集团",
+      "label": "阿里巴巴集团",
+      "type": "Company",
+      "properties": {
+        "founded": 1999,
+        "city": "杭州",
+        "sector": "云计算/电子商务",
+        "market_cap": "2000亿美元",
+        "x": 120,
+        "y": -180
+      },
+      "metadata": {
+        "founded": 1999,
+        "city": "杭州",
+        "sector": "云计算/电子商务",
+        "market_cap": "2000亿美元",
+        "x": 120,
+        "y": -180
+      }
+    },
+    {
+      "id": "org_aliyun",
+      "content": "阿里云计算 (Aliyun)",
+      "label": "阿里云计算 (Aliyun)",
+      "type": "Company",
+      "properties": {
+        "founded": 2009,
+        "city": "杭州",
+        "sector": "云计算/大模型算力基础设施",
+        "x": 260,
+        "y": -130
+      },
+      "metadata": {
+        "founded": 2009,
+        "city": "杭州",
+        "sector": "云计算/大模型算力基础设施",
+        "x": 260,
+        "y": -130
+      }
+    },
+    {
+      "id": "org_zhipu",
+      "content": "智谱AI (Zhipu.AI)",
+      "label": "智谱AI (Zhipu.AI)",
+      "type": "Company",
+      "properties": {
+        "founded": 2019,
+        "city": "北京",
+        "sector": "认知大模型/基座算法",
+        "origin": "清华大学KEG实验室",
+        "x": 20,
+        "y": -280
+      },
+      "metadata": {
+        "founded": 2019,
+        "city": "北京",
+        "sector": "认知大模型/基座算法",
+        "origin": "清华大学KEG实验室",
+        "x": 20,
+        "y": -280
+      }
+    },
+    {
+      "id": "org_antgroup",
+      "content": "蚂蚁科技集团",
+      "label": "蚂蚁科技集团",
+      "type": "Company",
+      "properties": {
+        "founded": 2014,
+        "city": "杭州",
+        "sector": "金融科技/图数据库/智能风控",
+        "x": 150,
+        "y": 60
+      },
+      "metadata": {
+        "founded": 2014,
+        "city": "杭州",
+        "sector": "金融科技/图数据库/智能风控",
+        "x": 150,
+        "y": 60
+      }
+    },
+    {
+      "id": "org_baai",
+      "content": "智源研究院 (BAAI)",
+      "label": "智源研究院 (BAAI)",
+      "type": "ResearchOrg",
+      "properties": {
+        "founded": 2018,
+        "city": "北京",
+        "sector": "非营利AI科研机构",
+        "x": -80,
+        "y": -280
+      },
+      "metadata": {
+        "founded": 2018,
+        "city": "北京",
+        "sector": "非营利AI科研机构",
+        "x": -80,
+        "y": -280
+      }
+    },
+    {
+      "id": "org_tsinghua",
+      "content": "清华大学计算机系",
+      "label": "清华大学计算机系",
+      "type": "University",
+      "properties": {
+        "city": "北京",
+        "academic_tier": "985/双一流",
+        "x": -10,
+        "y": -400
+      },
+      "metadata": {
+        "city": "北京",
+        "academic_tier": "985/双一流",
+        "x": -10,
+        "y": -400
+      }
+    },
+    {
+      "id": "person_liang",
+      "content": "梁文锋",
+      "label": "梁文锋",
+      "type": "Person",
+      "properties": {
+        "role": "创始人 & CEO",
+        "org": "深度求索 / 幻方量化",
+        "title": "量化科学家 / 大模型架构师",
+        "x": -340,
+        "y": -40
+      },
+      "metadata": {
+        "role": "创始人 & CEO",
+        "org": "深度求索 / 幻方量化",
+        "title": "量化科学家 / 大模型架构师",
+        "x": -340,
+        "y": -40
+      }
+    },
+    {
+      "id": "person_tang",
+      "content": "唐杰教授",
+      "label": "唐杰教授",
+      "type": "Person",
+      "properties": {
+        "role": "首席科学家 / 教授",
+        "org": "清华大学 / 智谱AI",
+        "title": "IEEE Fellow / 知识图谱专家",
+        "x": 50,
+        "y": -350
+      },
+      "metadata": {
+        "role": "首席科学家 / 教授",
+        "org": "清华大学 / 智谱AI",
+        "title": "IEEE Fellow / 知识图谱专家",
+        "x": 50,
+        "y": -350
+      }
+    },
+    {
+      "id": "person_zhang_san",
+      "content": "张三 (资深算法架构师)",
+      "label": "张三 (资深算法架构师)",
+      "type": "Person",
+      "properties": {
+        "role": "知识图谱与Agent架构负责人",
+        "credit_score": 750,
+        "dept": "认知智能实验室",
+        "x": -50,
+        "y": 140
+      },
+      "metadata": {
+        "role": "知识图谱与Agent架构负责人",
+        "credit_score": 750,
+        "dept": "认知智能实验室",
+        "x": -50,
+        "y": 140
+      }
+    },
+    {
+      "id": "person_li_si",
+      "content": "李四 (首席风控合规官)",
+      "label": "李四 (首席风控合规官)",
+      "type": "Person",
+      "properties": {
+        "role": "风险审核委员会主席",
+        "title": "注册金融分析师 CFA",
+        "x": 60,
+        "y": 260
+      },
+      "metadata": {
+        "role": "风险审核委员会主席",
+        "title": "注册金融分析师 CFA",
+        "x": 60,
+        "y": 260
+      }
+    },
+    {
+      "id": "model_deepseek_v3",
+      "content": "DeepSeek-V3 (MoE基座模型)",
+      "label": "DeepSeek-V3 (MoE基座模型)",
+      "type": "AIModel",
+      "properties": {
+        "param_count": "671B",
+        "active_params": "37B",
+        "context_window": "128K",
+        "release_date": "2024-12",
+        "x": -220,
+        "y": 80
+      },
+      "metadata": {
+        "param_count": "671B",
+        "active_params": "37B",
+        "context_window": "128K",
+        "release_date": "2024-12",
+        "x": -220,
+        "y": 80
+      }
+    },
+    {
+      "id": "model_deepseek_r1",
+      "content": "DeepSeek-R1 (强化学习推理模型)",
+      "label": "DeepSeek-R1 (强化学习推理模型)",
+      "type": "AIModel",
+      "properties": {
+        "param_count": "671B",
+        "features": "自驱长思考链 / 逻辑演推 / 数学竞赛能力",
+        "release_date": "2025-01",
+        "x": -270,
+        "y": 200
+      },
+      "metadata": {
+        "param_count": "671B",
+        "features": "自驱长思考链 / 逻辑演推 / 数学竞赛能力",
+        "release_date": "2025-01",
+        "x": -270,
+        "y": 200
+      }
+    },
+    {
+      "id": "model_qwen_2_5",
+      "content": "Qwen2.5-72B (通义千问大模型)",
+      "label": "Qwen2.5-72B (通义千问大模型)",
+      "type": "AIModel",
+      "properties": {
+        "param_count": "72B",
+        "context_window": "128K",
+        "license": "Apache 2.0 开源",
+        "x": 300,
+        "y": -30
+      },
+      "metadata": {
+        "param_count": "72B",
+        "context_window": "128K",
+        "license": "Apache 2.0 开源",
+        "x": 300,
+        "y": -30
+      }
+    },
+    {
+      "id": "model_glm_4_plus",
+      "content": "GLM-4-Plus (智谱超拟人大模型)",
+      "label": "GLM-4-Plus (智谱超拟人大模型)",
+      "type": "AIModel",
+      "properties": {
+        "context_window": "128K",
+        "specialty": "中文复杂长文本 / 工具调用",
+        "x": 120,
+        "y": -30
+      },
+      "metadata": {
+        "context_window": "128K",
+        "specialty": "中文复杂长文本 / 工具调用",
+        "x": 120,
+        "y": -30
+      }
+    },
+    {
+      "id": "model_bge_m3",
+      "content": "BGE-M3 (多语言混合向量模型)",
+      "label": "BGE-M3 (多语言混合向量模型)",
+      "type": "EmbeddingModel",
+      "properties": {
+        "dim": 1024,
+        "context": 8192,
+        "provider": "智源研究院",
+        "features": "密集+稀疏+多向量三合一",
+        "x": -100,
+        "y": -160
+      },
+      "metadata": {
+        "dim": 1024,
+        "context": 8192,
+        "provider": "智源研究院",
+        "features": "密集+稀疏+多向量三合一",
+        "x": -100,
+        "y": -160
+      }
+    },
+    {
+      "id": "tech_mla",
+      "content": "MLA 多头潜在注意力机制",
+      "label": "MLA 多头潜在注意力机制",
+      "type": "Algorithm",
+      "properties": {
+        "field": "Transformer推理加速",
+        "advantage": "KV Cache 压缩至 1/8",
+        "x": -370,
+        "y": 140
+      },
+      "metadata": {
+        "field": "Transformer推理加速",
+        "advantage": "KV Cache 压缩至 1/8",
+        "x": -370,
+        "y": 140
+      }
+    },
+    {
+      "id": "tech_dsa_rete",
+      "content": "Semantica 确定性前向链推理引擎",
+      "label": "Semantica 确定性前向链推理引擎",
+      "type": "Algorithm",
+      "properties": {
+        "algorithm": "Rete Algorithm / Datalog",
+        "latency": "< 2ms",
+        "x": -80,
+        "y": 240
+      },
+      "metadata": {
+        "algorithm": "Rete Algorithm / Datalog",
+        "latency": "< 2ms",
+        "x": -80,
+        "y": 240
+      }
+    },
+    {
+      "id": "app_loan_001",
+      "content": "信贷授信申请 #LN-20260819",
+      "label": "信贷授信申请 #LN-20260819",
+      "type": "LoanApplication",
+      "properties": {
+        "applicant": "张三",
+        "amount": 500000,
+        "term": "36期",
+        "purpose": "智能科技初创资金",
+        "status": "approved",
+        "x": -10,
+        "y": 30
+      },
+      "metadata": {
+        "applicant": "张三",
+        "amount": 500000,
+        "term": "36期",
+        "purpose": "智能科技初创资金",
+        "status": "approved",
+        "x": -10,
+        "y": 30
+      }
+    },
+    {
+      "id": "policy_credit_v2",
+      "content": "个人零售信贷风控规程 V2.5",
+      "label": "个人零售信贷风控规程 V2.5",
+      "type": "Policy",
+      "properties": {
+        "max_dti": 0.5,
+        "min_credit_score": 650,
+        "issuer": "金融风险委员会",
+        "x": 200,
+        "y": 160
+      },
+      "metadata": {
+        "max_dti": 0.5,
+        "min_credit_score": 650,
+        "issuer": "金融风险委员会",
+        "x": 200,
+        "y": 160
+      }
+    },
+    {
+      "id": "policy_data_security",
+      "content": "AI系统安全与合规治理准则",
+      "label": "AI系统安全与合规治理准则",
+      "type": "Policy",
+      "properties": {
+        "standard": "可解释、可追溯、因果留痕要求",
+        "scope": "高风险智能决策",
+        "x": 100,
+        "y": 360
+      },
+      "metadata": {
+        "standard": "可解释、可追溯、因果留痕要求",
+        "scope": "高风险智能决策",
+        "x": 100,
+        "y": 360
+      }
+    },
+    {
+      "id": "dec_eval_01",
+      "content": "决策 #1: 申请人信用资质合规性初审",
+      "label": "决策 #1: 申请人信用资质合规性初审",
+      "type": "Decision",
+      "properties": {
+        "category": "qualification_check",
+        "outcome": "passed",
+        "confidence": 0.98,
+        "reasoning": "申请人征信评分 750 (远超 650 分准入门槛)，无任何失信或逾期不良记录。",
+        "timestamp": "2026-08-19T08:30:00",
+        "x": -140,
+        "y": 340
+      },
+      "metadata": {
+        "category": "qualification_check",
+        "outcome": "passed",
+        "confidence": 0.98,
+        "reasoning": "申请人征信评分 750 (远超 650 分准入门槛)，无任何失信或逾期不良记录。",
+        "timestamp": "2026-08-19T08:30:00",
+        "x": -140,
+        "y": 340
+      }
+    },
+    {
+      "id": "dec_risk_02",
+      "content": "决策 #2: 大模型赋能风控模型交叉核验",
+      "label": "决策 #2: 大模型赋能风控模型交叉核验",
+      "type": "Decision",
+      "properties": {
+        "category": "cross_validation",
+        "outcome": "verified",
+        "confidence": 0.95,
+        "reasoning": "通过 DeepSeek-R1 强化推理分析资产负债比 (DTI 26% < 50%)，测算违约概率 < 0.08%。",
+        "timestamp": "2026-08-19T08:35:00",
+        "x": -260,
+        "y": 360
+      },
+      "metadata": {
+        "category": "cross_validation",
+        "outcome": "verified",
+        "confidence": 0.95,
+        "reasoning": "通过 DeepSeek-R1 强化推理分析资产负债比 (DTI 26% < 50%)，测算违约概率 < 0.08%。",
+        "timestamp": "2026-08-19T08:35:00",
+        "x": -260,
+        "y": 360
+      }
+    },
+    {
+      "id": "dec_final_03",
+      "content": "决策 #3: 50万信贷额度终审准入并核准利率 4.2%",
+      "label": "决策 #3: 50万信贷额度终审准入并核准利率 4.2%",
+      "type": "Decision",
+      "properties": {
+        "category": "final_approval",
+        "outcome": "approved_rate_4.2pct",
+        "confidence": 0.97,
+        "reasoning": "资质初审与大模型交叉核验全部通过，前置因果链完整，决策符合 AI 治理安全准则，批准授信。",
+        "timestamp": "2026-08-19T08:40:00",
+        "x": -60,
+        "y": 450
+      },
+      "metadata": {
+        "category": "final_approval",
+        "outcome": "approved_rate_4.2pct",
+        "confidence": 0.97,
+        "reasoning": "资质初审与大模型交叉核验全部通过，前置因果链完整，决策符合 AI 治理安全准则，批准授信。",
+        "timestamp": "2026-08-19T08:40:00",
+        "x": -60,
+        "y": 450
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1_person_liang_org_highflyer",
+      "familyId": "edge_1_person_liang_org_highflyer",
+      "source_id": "person_liang",
+      "target_id": "org_highflyer",
+      "type": "FOUNDED",
+      "weight": 1.0,
+      "properties": {
+        "role": "创始人/控股股东"
+      },
+      "metadata": {
+        "role": "创始人/控股股东"
+      }
+    },
+    {
+      "id": "edge_2_person_liang_org_deepseek",
+      "familyId": "edge_2_person_liang_org_deepseek",
+      "source_id": "person_liang",
+      "target_id": "org_deepseek",
+      "type": "FOUNDED",
+      "weight": 1.0,
+      "properties": {
+        "role": "CEO/技术带头人"
+      },
+      "metadata": {
+        "role": "CEO/技术带头人"
+      }
+    },
+    {
+      "id": "edge_3_org_highflyer_org_deepseek",
+      "familyId": "edge_3_org_highflyer_org_deepseek",
+      "source_id": "org_highflyer",
+      "target_id": "org_deepseek",
+      "type": "INCUBATED",
+      "weight": 1.0,
+      "properties": {
+        "compute": "万卡超算集群支持"
+      },
+      "metadata": {
+        "compute": "万卡超算集群支持"
+      }
+    },
+    {
+      "id": "edge_4_person_tang_org_tsinghua",
+      "familyId": "edge_4_person_tang_org_tsinghua",
+      "source_id": "person_tang",
+      "target_id": "org_tsinghua",
+      "type": "PROFESSOR_AT",
+      "weight": 1.0,
+      "properties": {
+        "dept": "知识工程实验室 KEG"
+      },
+      "metadata": {
+        "dept": "知识工程实验室 KEG"
+      }
+    },
+    {
+      "id": "edge_5_person_tang_org_zhipu",
+      "familyId": "edge_5_person_tang_org_zhipu",
+      "source_id": "person_tang",
+      "target_id": "org_zhipu",
+      "type": "CO_FOUNDED",
+      "weight": 1.0,
+      "properties": {
+        "role": "首席科学家"
+      },
+      "metadata": {
+        "role": "首席科学家"
+      }
+    },
+    {
+      "id": "edge_6_org_tsinghua_org_zhipu",
+      "familyId": "edge_6_org_tsinghua_org_zhipu",
+      "source_id": "org_tsinghua",
+      "target_id": "org_zhipu",
+      "type": "TECH_TRANSFER",
+      "weight": 1.0,
+      "properties": {
+        "origin": "清华科技成果转化"
+      },
+      "metadata": {
+        "origin": "清华科技成果转化"
+      }
+    },
+    {
+      "id": "edge_7_person_zhang_san_org_antgroup",
+      "familyId": "edge_7_person_zhang_san_org_antgroup",
+      "source_id": "person_zhang_san",
+      "target_id": "org_antgroup",
+      "type": "COLLABORATES_WITH",
+      "weight": 1.0,
+      "properties": {
+        "field": "图智能推理"
+      },
+      "metadata": {
+        "field": "图智能推理"
+      }
+    },
+    {
+      "id": "edge_8_person_li_si_org_antgroup",
+      "familyId": "edge_8_person_li_si_org_antgroup",
+      "source_id": "person_li_si",
+      "target_id": "org_antgroup",
+      "type": "WORKS_AT",
+      "weight": 1.0,
+      "properties": {
+        "dept": "风险管理部"
+      },
+      "metadata": {
+        "dept": "风险管理部"
+      }
+    },
+    {
+      "id": "edge_9_org_deepseek_model_deepseek_v3",
+      "familyId": "edge_9_org_deepseek_model_deepseek_v3",
+      "source_id": "org_deepseek",
+      "target_id": "model_deepseek_v3",
+      "type": "DEVELOPED",
+      "weight": 1.0,
+      "properties": {
+        "year": 2024
+      },
+      "metadata": {
+        "year": 2024
+      }
+    },
+    {
+      "id": "edge_10_org_deepseek_model_deepseek_r1",
+      "familyId": "edge_10_org_deepseek_model_deepseek_r1",
+      "source_id": "org_deepseek",
+      "target_id": "model_deepseek_r1",
+      "type": "DEVELOPED",
+      "weight": 1.0,
+      "properties": {
+        "year": 2025
+      },
+      "metadata": {
+        "year": 2025
+      }
+    },
+    {
+      "id": "edge_11_org_deepseek_tech_mla",
+      "familyId": "edge_11_org_deepseek_tech_mla",
+      "source_id": "org_deepseek",
+      "target_id": "tech_mla",
+      "type": "INVENTED",
+      "weight": 1.0,
+      "properties": {
+        "patent": "多头潜在注意力压缩"
+      },
+      "metadata": {
+        "patent": "多头潜在注意力压缩"
+      }
+    },
+    {
+      "id": "edge_12_model_deepseek_v3_tech_mla",
+      "familyId": "edge_12_model_deepseek_v3_tech_mla",
+      "source_id": "model_deepseek_v3",
+      "target_id": "tech_mla",
+      "type": "IMPLEMENTS",
+      "weight": 1.0,
+      "properties": {
+        "compression_ratio": "8x"
+      },
+      "metadata": {
+        "compression_ratio": "8x"
+      }
+    },
+    {
+      "id": "edge_13_model_deepseek_r1_model_deepseek_v3",
+      "familyId": "edge_13_model_deepseek_r1_model_deepseek_v3",
+      "source_id": "model_deepseek_r1",
+      "target_id": "model_deepseek_v3",
+      "type": "BASED_ON",
+      "weight": 1.0,
+      "properties": {
+        "method": "冷启动与强化学习"
+      },
+      "metadata": {
+        "method": "冷启动与强化学习"
+      }
+    },
+    {
+      "id": "edge_14_org_aliyun_org_alibaba",
+      "familyId": "edge_14_org_aliyun_org_alibaba",
+      "source_id": "org_aliyun",
+      "target_id": "org_alibaba",
+      "type": "SUBSIDIARY_OF",
+      "weight": 1.0,
+      "properties": {},
+      "metadata": {}
+    },
+    {
+      "id": "edge_15_org_aliyun_model_qwen_2_5",
+      "familyId": "edge_15_org_aliyun_model_qwen_2_5",
+      "source_id": "org_aliyun",
+      "target_id": "model_qwen_2_5",
+      "type": "DEVELOPED",
+      "weight": 1.0,
+      "properties": {
+        "series": "Qwen 2.5"
+      },
+      "metadata": {
+        "series": "Qwen 2.5"
+      }
+    },
+    {
+      "id": "edge_16_org_zhipu_model_glm_4_plus",
+      "familyId": "edge_16_org_zhipu_model_glm_4_plus",
+      "source_id": "org_zhipu",
+      "target_id": "model_glm_4_plus",
+      "type": "DEVELOPED",
+      "weight": 1.0,
+      "properties": {
+        "series": "GLM-4"
+      },
+      "metadata": {
+        "series": "GLM-4"
+      }
+    },
+    {
+      "id": "edge_17_org_baai_model_bge_m3",
+      "familyId": "edge_17_org_baai_model_bge_m3",
+      "source_id": "org_baai",
+      "target_id": "model_bge_m3",
+      "type": "DEVELOPED",
+      "weight": 1.0,
+      "properties": {
+        "open_source": true
+      },
+      "metadata": {
+        "open_source": true
+      }
+    },
+    {
+      "id": "edge_18_tech_dsa_rete_model_deepseek_r1",
+      "familyId": "edge_18_tech_dsa_rete_model_deepseek_r1",
+      "source_id": "tech_dsa_rete",
+      "target_id": "model_deepseek_r1",
+      "type": "HYBRID_REASONING",
+      "weight": 1.0,
+      "properties": {
+        "feature": "逻辑规则+神经推理"
+      },
+      "metadata": {
+        "feature": "逻辑规则+神经推理"
+      }
+    },
+    {
+      "id": "edge_19_model_bge_m3_tech_dsa_rete",
+      "familyId": "edge_19_model_bge_m3_tech_dsa_rete",
+      "source_id": "model_bge_m3",
+      "target_id": "tech_dsa_rete",
+      "type": "SEMANTIC_INDEX",
+      "weight": 1.0,
+      "properties": {
+        "dim": 1024
+      },
+      "metadata": {
+        "dim": 1024
+      }
+    },
+    {
+      "id": "edge_20_person_zhang_san_app_loan_001",
+      "familyId": "edge_20_person_zhang_san_app_loan_001",
+      "source_id": "person_zhang_san",
+      "target_id": "app_loan_001",
+      "type": "SUBMITTED",
+      "weight": 1.0,
+      "properties": {
+        "apply_time": "2026-08-19"
+      },
+      "metadata": {
+        "apply_time": "2026-08-19"
+      }
+    },
+    {
+      "id": "edge_21_app_loan_001_policy_credit_v2",
+      "familyId": "edge_21_app_loan_001_policy_credit_v2",
+      "source_id": "app_loan_001",
+      "target_id": "policy_credit_v2",
+      "type": "EVALUATED_AGAINST",
+      "weight": 1.0,
+      "properties": {},
+      "metadata": {}
+    },
+    {
+      "id": "edge_22_person_li_si_policy_credit_v2",
+      "familyId": "edge_22_person_li_si_policy_credit_v2",
+      "source_id": "person_li_si",
+      "target_id": "policy_credit_v2",
+      "type": "FORMULATED",
+      "weight": 1.0,
+      "properties": {},
+      "metadata": {}
+    },
+    {
+      "id": "edge_23_policy_credit_v2_policy_data_security",
+      "familyId": "edge_23_policy_credit_v2_policy_data_security",
+      "source_id": "policy_credit_v2",
+      "target_id": "policy_data_security",
+      "type": "GOVERNED_BY",
+      "weight": 1.0,
+      "properties": {},
+      "metadata": {}
+    },
+    {
+      "id": "edge_24_app_loan_001_dec_eval_01",
+      "familyId": "edge_24_app_loan_001_dec_eval_01",
+      "source_id": "app_loan_001",
+      "target_id": "dec_eval_01",
+      "type": "TRIGGERS",
+      "weight": 1.0,
+      "properties": {},
+      "metadata": {}
+    },
+    {
+      "id": "edge_25_dec_eval_01_dec_risk_02",
+      "familyId": "edge_25_dec_eval_01_dec_risk_02",
+      "source_id": "dec_eval_01",
+      "target_id": "dec_risk_02",
+      "type": "CAUSED",
+      "weight": 1.0,
+      "properties": {
+        "weight": 1.0,
+        "type": "前置条件满足"
+      },
+      "metadata": {
+        "weight": 1.0,
+        "type": "前置条件满足"
+      }
+    },
+    {
+      "id": "edge_26_model_deepseek_r1_dec_risk_02",
+      "familyId": "edge_26_model_deepseek_r1_dec_risk_02",
+      "source_id": "model_deepseek_r1",
+      "target_id": "dec_risk_02",
+      "type": "SUPPORTED",
+      "weight": 1.0,
+      "properties": {
+        "method": "反欺诈强化推理"
+      },
+      "metadata": {
+        "method": "反欺诈强化推理"
+      }
+    },
+    {
+      "id": "edge_27_dec_risk_02_dec_final_03",
+      "familyId": "edge_27_dec_risk_02_dec_final_03",
+      "source_id": "dec_risk_02",
+      "target_id": "dec_final_03",
+      "type": "CAUSED",
+      "weight": 1.0,
+      "properties": {
+        "weight": 1.0,
+        "type": "核验合规推导终审"
+      },
+      "metadata": {
+        "weight": 1.0,
+        "type": "核验合规推导终审"
+      }
+    },
+    {
+      "id": "edge_28_dec_final_03_policy_data_security",
+      "familyId": "edge_28_dec_final_03_policy_data_security",
+      "source_id": "dec_final_03",
+      "target_id": "policy_data_security",
+      "type": "COMPLIES_WITH",
+      "weight": 1.0,
+      "properties": {
+        "audit_status": "audited"
+      },
+      "metadata": {
+        "audit_status": "audited"
+      }
+    },
+    {
+      "id": "edge_29_dec_final_03_app_loan_001",
+      "familyId": "edge_29_dec_final_03_app_loan_001",
+      "source_id": "dec_final_03",
+      "target_id": "app_loan_001",
+      "type": "APPLIES_TO",
+      "weight": 1.0,
+      "properties": {
+        "result": "approved"
+      },
+      "metadata": {
+        "result": "approved"
+      }
+    }
+  ],
+  "statistics": {
+    "node_count": 25,
+    "edge_count": 29
+  }
+}

@@ -87,11 +87,16 @@ def create_app(
     settings = _read_explorer_settings()
     prov_path = provenance_storage_path or settings.get("provenance_storage_path")
     if session is None:
-        graph_path = os.environ.get("SEMANTICA_GRAPH_PATH") or os.environ.get("GRAPH_PATH")
-        if not graph_path and os.path.exists("demo_graph_export.json"):
-            graph_path = "demo_graph_export.json"
+        repo_root = Path(__file__).resolve().parent.parent.parent
+        candidates = [
+            os.environ.get("SEMANTICA_GRAPH_PATH"),
+            os.environ.get("GRAPH_PATH"),
+            str(repo_root / "demo_graph_export.json"),
+            "demo_graph_export.json",
+        ]
+        graph_path = next((p for p in candidates if p and os.path.exists(p)), None)
         
-        if graph_path and os.path.exists(graph_path):
+        if graph_path:
             try:
                 active_session = GraphSession.from_file(graph_path, provenance_storage_path=prov_path)
             except Exception:
@@ -141,6 +146,8 @@ def create_app(
     )
 
     app.state.explorer_settings = settings
+    app.state.session = active_session
+    app.state.ws_manager = ConnectionManager()
 
     # allow_credentials lets browsers send cookies/auth headers cross-origin.
     # Credentials aren't needed for the X-API-Key auth scheme below, and

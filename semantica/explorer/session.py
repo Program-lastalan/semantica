@@ -66,10 +66,14 @@ class GraphSession:
         self.rebuild_search_index()
 
     @classmethod
-    def from_file(cls, path: str) -> "GraphSession":
+    def from_file(
+        cls,
+        path: str,
+        provenance_storage_path: Optional[str] = None,
+    ) -> "GraphSession":
         graph = ContextGraph()
         graph.load_from_file(path)
-        return cls(graph)
+        return cls(graph, provenance_storage_path=provenance_storage_path)
 
     @staticmethod
     def _encode_cursor(value: str) -> str:
