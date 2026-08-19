@@ -2,6 +2,8 @@
 
 A browser-based graph workbench for the [Semantica](https://github.com/semantica-agi/semantica) platform. Pan and zoom live graphs, scrub the timeline, trace every decision's causal chain, resolve duplicates, and author your ontology visually. Built on React 19 + Sigma.js.
 
+[📖 中文使用文档 (README_ZH.md)](README_ZH.md) &nbsp;·&nbsp; [English](README.md) &nbsp;·&nbsp; [返回项目主页](../README_ZH.md)
+
 ---
 
 ## Requirements
